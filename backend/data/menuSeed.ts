@@ -1,0 +1,48 @@
+const unsplash = (photoId: string) =>
+  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=900&h=650&q=80`;
+
+export const menuSeed = [
+  { name: "Salad", image: unsplash("photo-1540420773420-3366772f4999"), sortOrder: 1 },
+  { name: "Rolls", image: unsplash("photo-1529006557810-274b9b2fc783"), sortOrder: 2 },
+  { name: "Deserts", displayName: "Desserts", image: unsplash("photo-1488477181946-6428a0291777"), sortOrder: 3 },
+  { name: "Sandwich", image: unsplash("photo-1528735602780-2552fd46c7af"), sortOrder: 4 },
+  { name: "Cake", image: unsplash("photo-1565958011703-44f9829ba187"), sortOrder: 5 },
+  { name: "Pure Veg", image: unsplash("photo-1512621776951-a57141f2eefd"), sortOrder: 6 },
+  { name: "Pasta", image: unsplash("photo-1551183053-bf91a1d81141"), sortOrder: 7 },
+  { name: "Noodles", image: unsplash("photo-1569718212165-3a8278d5f624"), sortOrder: 8 },
+];
+
+export const foodSeed = [
+  { legacyId: "1", name: "Greek salad", image: unsplash("photo-1540420773420-3366772f4999"), price: 12, description: "Food provides essential nutrients for overall health and well-being", category: "Salad" },
+  { legacyId: "2", name: "Veg salad", image: unsplash("photo-1512621776951-a57141f2eefd"), price: 18, description: "Food provides essential nutrients for overall health and well-being", category: "Salad" },
+  { legacyId: "3", name: "Clover Salad", image: unsplash("photo-1505576399279-565b52d4ac71"), price: 16, description: "Food provides essential nutrients for overall health and well-being", category: "Salad" },
+  { legacyId: "4", name: "Chicken Salad", image: unsplash("photo-1604909052743-94e838986d24"), price: 24, description: "Food provides essential nutrients for overall health and well-being", category: "Salad" },
+  { legacyId: "5", name: "Lasagna Rolls", image: unsplash("photo-1574894709920-11b28e7367e3"), price: 14, description: "Food provides essential nutrients for overall health and well-being", category: "Rolls" },
+  { legacyId: "6", name: "Peri Peri Rolls", image: unsplash("photo-1626700051175-6818013e1d4f"), price: 12, description: "Food provides essential nutrients for overall health and well-being", category: "Rolls" },
+  { legacyId: "7", name: "Chicken Rolls", image: unsplash("photo-1529006557810-274b9b2fc783"), price: 20, description: "Food provides essential nutrients for overall health and well-being", category: "Rolls" },
+  { legacyId: "8", name: "Veg Rolls", image: unsplash("photo-1565299585323-38d6b0865b47"), price: 15, description: "Food provides essential nutrients for overall health and well-being", category: "Rolls" },
+  { legacyId: "9", name: "Ripple Ice Cream", image: unsplash("photo-1563805042-7684c019e1cb"), price: 14, description: "Food provides essential nutrients for overall health and well-being", category: "Deserts" },
+  { legacyId: "10", name: "Fruit Ice Cream", image: unsplash("photo-1501443762994-82bd5dace89a"), price: 22, description: "Food provides essential nutrients for overall health and well-being", category: "Deserts" },
+  { legacyId: "11", name: "Jar Ice Cream", image: unsplash("photo-1551024506-0bccd828d307"), price: 10, description: "Food provides essential nutrients for overall health and well-being", category: "Deserts" },
+  { legacyId: "12", name: "Vanilla Ice Cream", image: unsplash("photo-1497034825429-c343d7c6a68f"), price: 12, description: "Food provides essential nutrients for overall health and well-being", category: "Deserts" },
+  { legacyId: "13", name: "Chicken Sandwich", image: unsplash("photo-1528735602780-2552fd46c7af"), price: 12, description: "Food provides essential nutrients for overall health and well-being", category: "Sandwich" },
+  { legacyId: "14", name: "Vegan Sandwich", image: unsplash("photo-1553909489-cd47e0907980"), price: 18, description: "Food provides essential nutrients for overall health and well-being", category: "Sandwich" },
+  { legacyId: "15", name: "Grilled Sandwich", image: unsplash("photo-1528736235302-52922df5c122"), price: 16, description: "Food provides essential nutrients for overall health and well-being", category: "Sandwich" },
+  { legacyId: "16", name: "Bread Sandwich", image: unsplash("photo-1509722747041-616f39b57569"), price: 24, description: "Food provides essential nutrients for overall health and well-being", category: "Sandwich" },
+  { legacyId: "17", name: "Cup Cake", image: unsplash("photo-1486427944299-d1955d23e34d"), price: 14, description: "Food provides essential nutrients for overall health and well-being", category: "Cake" },
+  { legacyId: "18", name: "Vegan Cake", image: unsplash("photo-1612198790700-0ff08cb726e5"), price: 12, description: "Food provides essential nutrients for overall health and well-being", category: "Cake" },
+  { legacyId: "19", name: "Butterscotch Cake", image: unsplash("photo-1578985545062-69928b1d9587"), price: 20, description: "Food provides essential nutrients for overall health and well-being", category: "Cake" },
+  { legacyId: "20", name: "Sliced Cake", image: unsplash("photo-1565958011703-44f9829ba187"), price: 15, description: "Food provides essential nutrients for overall health and well-being", category: "Cake" },
+  { legacyId: "21", name: "Garlic Mushroom ", image: unsplash("photo-1505253716362-afaea1d3d1af"), price: 14, description: "Food provides essential nutrients for overall health and well-being", category: "Pure Veg" },
+  { legacyId: "22", name: "Fried Cauliflower", image: unsplash("photo-1604908176997-125f25cc6f3d"), price: 22, description: "Food provides essential nutrients for overall health and well-being", category: "Pure Veg" },
+  { legacyId: "23", name: "Mix Veg Pulao", image: unsplash("photo-1603133872878-684f208fb84b"), price: 10, description: "Food provides essential nutrients for overall health and well-being", category: "Pure Veg" },
+  { legacyId: "24", name: "Rice Zucchini", image: unsplash("photo-1512058564366-18510be2db19"), price: 12, description: "Food provides essential nutrients for overall health and well-being", category: "Pure Veg" },
+  { legacyId: "25", name: "Cheese Pasta", image: unsplash("photo-1551183053-bf91a1d81141"), price: 12, description: "Food provides essential nutrients for overall health and well-being", category: "Pasta" },
+  { legacyId: "26", name: "Tomato Pasta", image: unsplash("photo-1473093295043-cdd812d0e601"), price: 18, description: "Food provides essential nutrients for overall health and well-being", category: "Pasta" },
+  { legacyId: "27", name: "Creamy Pasta", image: unsplash("photo-1621996346565-e3dbc646d9a9"), price: 16, description: "Food provides essential nutrients for overall health and well-being", category: "Pasta" },
+  { legacyId: "28", name: "Chicken Pasta", image: unsplash("photo-1563379926898-05f4575a45d8"), price: 24, description: "Food provides essential nutrients for overall health and well-being", category: "Pasta" },
+  { legacyId: "29", name: "Buttter Noodles", image: unsplash("photo-1569718212165-3a8278d5f624"), price: 14, description: "Food provides essential nutrients for overall health and well-being", category: "Noodles" },
+  { legacyId: "30", name: "Veg Noodles", image: unsplash("photo-1585032226651-759b368d7246"), price: 12, description: "Food provides essential nutrients for overall health and well-being", category: "Noodles" },
+  { legacyId: "31", name: "Somen Noodles", image: unsplash("photo-1612929633738-8fe44f7ec841"), price: 20, description: "Food provides essential nutrients for overall health and well-being", category: "Noodles" },
+  { legacyId: "32", name: "Cooked Noodles", image: unsplash("photo-1591814468924-caf88d1232e1"), price: 15, description: "Food provides essential nutrients for overall health and well-being", category: "Noodles" },
+];
