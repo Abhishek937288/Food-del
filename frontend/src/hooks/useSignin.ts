@@ -5,12 +5,10 @@ import toast from "react-hot-toast";
 
 const useSignin = () => {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
   const signInUser = useMutation({
     mutationFn: signIn,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["authUser"] });
-      navigate("/");
       toast.success("SignIn successful");
     },
     onError: (error: Error) => {

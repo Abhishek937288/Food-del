@@ -1,36 +1,77 @@
-import React from 'react';
-import { MenuItem } from '../types/catalogTypes';
+import React from "react";
+import { MenuItem } from "../types/catalogTypes";
 
-const ExploreMenu = ({ category, setCategory, menuList }: { category: string, setCategory: React.Dispatch<React.SetStateAction<string>>, menuList: MenuItem[] }) => {
+const ExploreMenu = ({
+  category,
+  setCategory,
+  menuList,
+}: {
+  category: string;
+  setCategory: React.Dispatch<React.SetStateAction<string>>;
+  menuList: MenuItem[];
+}) => {
   return (
-    <div className='flex flex-col gap-5 sm:gap-7 my-10' id='explore-menu'>
-        <h1 className='text-[#262626] font-bold text-2xl sm:text-3xl tracking-tight'>Explore our menu</h1>
-        <p className='max-w-[100%] md:max-w-[60%] text-[#808080] text-sm sm:text-base leading-relaxed'>
-          Choose from a diverse menu featuring a delectable array of dishes. Our mission is to satisfy your craving and elevate your dining experience, one delicious meal at a time.
+    <section
+      className="my-16 rounded-[32px] border border-slate-200/40 bg-white/80 p-6 shadow-[0_40px_120px_-70px_rgba(15,23,42,0.5)] backdrop-blur-xl"
+      id="explore-menu"
+    >
+      <div className="mb-8 flex flex-col gap-4">
+        <p className="text-sm uppercase tracking-[0.3em] text-slate-500">
+          Discover flavors
         </p>
-        <div className='flex justify-between items-center gap-6 sm:gap-8 text-center my-4 overflow-x-auto custom-scrollbar pb-4'>
-            {
-                menuList.map((item, index) => {
-                    return(
-                        <div className="flex flex-col items-center justify-center cursor-pointer flex-shrink-0 group" key={index} onClick={() => {
-                            setCategory((prev) => prev === item.menu_name ? "All" : item.menu_name)
-                        }}>
-                         <div className={`p-[3px] rounded-full transition-all duration-300 ${category === item.menu_name ? "bg-gradient-to-tr from-primary to-accent shadow-md scale-105" : "bg-transparent group-hover:scale-105"}`}>
-                           <img 
-                              className="w-[18vw] sm:w-[75px] md:w-[85px] min-w-[60px] cursor-pointer rounded-full bg-white object-cover shadow-sm border-2 border-white" 
-                              src={item.menu_image} 
-                              alt={item.menu_name} 
-                           />
-                         </div>
-                         <p className={`mt-3 text-sm sm:text-[15px] font-medium transition-colors ${category === item.menu_name ? "text-primary" : "text-[#747474] group-hover:text-gray-900"}`}>{item.menu_name_display || item.menu_name}</p>
-                        </div>
-                    )
-                })
-            }
-        </div>
-        <hr className='my-3 h-[1px] bg-gray-200 border-none' />
-    </div>
-  )
-}
+        <h2 className="text-3xl font-bold text-slate-950 sm:text-4xl">
+          Explore our menu
+        </h2>
+        <p className="max-w-3xl text-slate-600 leading-relaxed text-base">
+          Browse through categories crafted for every mood — from comfort
+          classics to chef-inspired specialties. Tap the category to filter
+          dishes instantly.
+        </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {menuList.map((item, index) => {
+          const active = category === item.menu_name;
+          return (
+            <button
+              key={index}
+              type="button"
+              onClick={() =>
+                setCategory((prev) =>
+                  prev === item.menu_name ? "All" : item.menu_name,
+                )
+              }
+              className={`group rounded-[24px] border px-4 py-5 text-left transition-all duration-300 ${active ? "border-slate-900 bg-slate-950/95 shadow-lg shadow-slate-950/10" : "border-slate-200 bg-white hover:border-slate-900/30 hover:bg-slate-50"}`}
+            >
+              <div className="flex items-center gap-4">
+                <div
+                  className={`relative flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm ${active ? "ring-2 ring-primary" : ""}`}
+                >
+                  <img
+                    className="h-14 w-14 rounded-full object-cover"
+                    src={item.menu_image}
+                    alt={item.menu_name}
+                  />
+                </div>
+                <div>
+                  <h3
+                    className={`text-lg font-semibold ${active ? "text-white" : "text-slate-900"}`}
+                  >
+                    {item.menu_name_display || item.menu_name}
+                  </h3>
+                  <p
+                    className={`text-sm leading-6 ${active ? "text-slate-200" : "text-slate-500"}`}
+                  >
+                    Tap to view dishes
+                  </p>
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
 
 export default ExploreMenu;

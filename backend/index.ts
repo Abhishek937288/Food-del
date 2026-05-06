@@ -3,6 +3,7 @@ import "dotenv/config";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
 import catalogRouter from "./routes/catalogRoute";
+import cartRouter from "./routes/cartRoute";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -17,10 +18,14 @@ app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Credentials", "true");
-    res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+    res.setHeader(
+      "Access-Control-Allow-Methods",
+      "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+    );
     res.setHeader(
       "Access-Control-Allow-Headers",
-      req.headers["access-control-request-headers"] || "Content-Type, Authorization",
+      req.headers["access-control-request-headers"] ||
+        "Content-Type, Authorization",
     );
   }
 
@@ -36,6 +41,8 @@ app.all("/api/auth/{*auth}", toNodeHandler(auth));
 app.use(express.json());
 
 app.use("/api/catalog", catalogRouter);
+
+app.use("/api/cart", cartRouter);
 
 app.get("/api/me", async (req, res) => {
   const session = await auth.api.getSession({

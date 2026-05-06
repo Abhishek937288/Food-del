@@ -4,12 +4,10 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
 const useSignup = () => {
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const signupUser = useMutation({
     mutationFn: signUp,
     onSuccess: () => {
-      navigate("/");
       queryClient.invalidateQueries({ queryKey: ["authUser"] });
       toast.success("Signup successfull");
     },

@@ -7,7 +7,7 @@ datasource db {
   provider = "postgresql"
 }
 
-model User { 
+model User {
   id            String    @id @default(cuid())
   name          String
   email         String    @unique
@@ -18,26 +18,27 @@ model User {
   posts         Post[]
   sessions      Session[]
   accounts      Account[]
-} 
+  cart          Cart?
+}
 
-model Post { 
-  id        Int     @id @default(autoincrement()) 
+model Post {
+  id        Int     @id @default(autoincrement())
   title     String
   content   String?
-  published Boolean @default(false) 
-  author    User    @relation(fields: [authorId], references: [id]) 
+  published Boolean @default(false)
+  author    User    @relation(fields: [authorId], references: [id])
   authorId  String
-} 
+}
 
 model MenuCategory {
-  id          String   @id @default(cuid())
-  name        String   @unique
+  id          String     @id @default(cuid())
+  name        String     @unique
   displayName String?
   image       String
-  sortOrder   Int      @default(0)
+  sortOrder   Int        @default(0)
   foods       FoodItem[]
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @default(now()) @updatedAt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @default(now()) @updatedAt
 }
 
 model FoodItem {
@@ -51,6 +52,29 @@ model FoodItem {
   category    MenuCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @default(now()) @updatedAt
+  cartItems   CartItem[]
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id         String   @id @default(cuid())
+  cartId     String
+  cart       Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  foodItemId String
+  foodItem   FoodItem @relation(fields: [foodItemId], references: [id], onDelete: Cascade)
+  quantity   Int      @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([cartId, foodItemId])
 }
 
 model Session {
