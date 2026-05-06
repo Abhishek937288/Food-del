@@ -74,6 +74,7 @@ const Cart = () => {
             </div>
           </div>
           <button
+            type="button"
             onClick={() => navigate("/order")}
             disabled={removing}
             className="border-none text-white bg-primary w-full md:w-[max(15vw,200px)] py-[12px] rounded-[4px] cursor-pointer text-[14px] disabled:cursor-not-allowed disabled:opacity-60"

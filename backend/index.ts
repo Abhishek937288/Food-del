@@ -9,6 +9,7 @@ import { stripeWebhook } from "./controllers/stripeWebhookController";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+
 const allowedOrigins = new Set([
   process.env.FRONTEND_URL || "http://localhost:5173",
   "http://localhost:5174",
@@ -41,7 +42,11 @@ app.use((req, res, next) => {
 
 // Stripe webhook requires the raw body to verify the signature.
 // This must come BEFORE express.json() middleware
-app.post("/api/webhooks/stripe", express.raw({ type: "application/json" }), stripeWebhook);
+app.post(
+  "/api/webhooks/stripe",
+  express.raw({ type: "application/json" }),
+  stripeWebhook,
+);
 
 app.use(express.json());
 

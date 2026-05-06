@@ -21,22 +21,30 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
       setCartItem((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
     }
     if (token) {
-        try {
-            await axios.post(url + "/api/cart/add", { itemId }, { headers: { token } });
-        } catch (error) {
-            console.error("Error adding to cart:", error);
-        }
+      try {
+        await axios.post(
+          url + "/api/cart/add",
+          { itemId },
+          { headers: { token } },
+        );
+      } catch (error) {
+        console.error("Error adding to cart:", error);
+      }
     }
   };
 
   const removeFromCart = async (itemId: string) => {
     setCartItem((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }));
     if (token) {
-        try {
-            await axios.post(url + "/api/cart/remove", { itemId }, { headers: { token } });
-        } catch (error) {
-            console.error("Error removing from cart:", error);
-        }
+      try {
+        await axios.post(
+          url + "/api/cart/remove",
+          { itemId },
+          { headers: { token } },
+        );
+      } catch (error) {
+        console.error("Error removing from cart:", error);
+      }
     }
   };
 
@@ -53,11 +61,25 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
     return totalAmount;
   };
 
-  const loadCartData = async (token: string) => {
+  const loadCartData = async (token?: string) => {
     try {
-      const response = await axios.post(url + "/api/cart/get", {}, { headers: { token } });
+      const config: any = { withCredentials: true };
+      if (token) {
+        config.headers = { token };
+      }
+      const response = await axios.get(url + "/api/cart", config);
       if (response.data.success) {
-        setCartItem(response.data.cartData);
+        const cartData = response.data.data || [];
+        const cartMap = cartData.reduce(
+          (map: { [key: string]: number }, item: any) => {
+            if (item.foodItemId && item.quantity) {
+              map[item.foodItemId] = item.quantity;
+            }
+            return map;
+          },
+          {},
+        );
+        setCartItem(cartMap);
       }
     } catch (error) {
       console.error("Error loading cart data:", error);
@@ -67,7 +89,9 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
   useEffect(() => {
     async function loadData() {
       try {
-        const response = await axios.get(url + "/api/me", { withCredentials: true });
+        const response = await axios.get(url + "/api/me", {
+          withCredentials: true,
+        });
         if (response.data) {
           setUser(response.data);
         }
@@ -79,6 +103,8 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
       if (storedToken) {
         setToken(storedToken);
         await loadCartData(storedToken);
+      } else {
+        await loadCartData();
       }
     }
     loadData();

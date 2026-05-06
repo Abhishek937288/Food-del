@@ -1,11 +1,13 @@
 import { config as dotenvConfig } from "dotenv";
 import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
 import Stripe from "stripe";
 
-// Ensure we load the correct .env file even if process.cwd() differs.
-dotenvConfig({
-  path: fileURLToPath(new URL("../.env", import.meta.url)),
-});
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+// Ensure we load the correct environment files even if process.cwd() differs.
+dotenvConfig({ path: resolve(__dirname, "../.env") });
+dotenvConfig({ path: resolve(__dirname, "../.env.local") });
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
@@ -15,5 +17,5 @@ if (!stripeSecretKey) {
 
 export const stripe = new Stripe(stripeSecretKey, {
   // Keep the API version stable - use a specific stable version
-  apiVersion: "2024-11-20",
+  apiVersion: "2025-08-27.basil",
 });

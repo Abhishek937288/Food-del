@@ -19,12 +19,18 @@ export const stripeWebhook = async (req: Request, res: Response) => {
 
   let event: any;
   try {
-    // req.body should be a Buffer when using express.raw()
-    const body = typeof req.body === "string" ? req.body : Buffer.from(req.body).toString();
-    event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
+    const rawBody = Buffer.isBuffer(req.body)
+      ? req.body
+      : typeof req.body === "string"
+        ? Buffer.from(req.body, "utf8")
+        : Buffer.from(JSON.stringify(req.body), "utf8");
+
+    event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);
   } catch (err) {
     console.error("Stripe webhook signature verification failed:", err);
-    return res.status(400).send(`Webhook signature verification failed: ${err}`);
+    return res
+      .status(400)
+      .send(`Webhook signature verification failed: ${err}`);
   }
 
   try {
@@ -46,7 +52,14 @@ export const stripeWebhook = async (req: Request, res: Response) => {
     };
 
     const orderId = session?.metadata?.orderId;
-    console.log("Stripe session id:", session?.id, "payment_status:", session?.payment_status, "orderId:", orderId);
+    console.log(
+      "Stripe session id:",
+      session?.id,
+      "payment_status:",
+      session?.payment_status,
+      "orderId:",
+      orderId,
+    );
 
     if (!orderId) {
       // Nothing to update, but don't make Stripe retry endlessly
@@ -54,10 +67,20 @@ export const stripeWebhook = async (req: Request, res: Response) => {
       return res.json({ received: true });
     }
 
-    const paymentStatus = session.payment_status;
+    const paymentStatus =
+      session.payment_status ??
+      (eventType === "checkout.session.completed" ? "paid" : "unpaid");
     const nextStatus = paymentStatus === "paid" ? "PAID" : "PENDING";
 
-    console.log("Updating order", orderId, "to status", nextStatus);
+    console.log(
+      "Updating order",
+      orderId,
+      "to status",
+      nextStatus,
+      "(payment_status=",
+      paymentStatus,
+      ")",
+    );
 
     await prisma.order.update({
       where: { id: orderId },
