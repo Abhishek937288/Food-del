@@ -1,19 +1,36 @@
-import { CatalogData } from "../../types/catalogTypes";
+import axios from "axios";
 
 const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5050";
 
-export const getCatalog = async (): Promise<CatalogData> => {
-  const response = await fetch(`${backendUrl}/api/catalog`);
+const api = axios.create({
+    baseURL: backendUrl,
+    withCredentials: true
+});
 
-  if (!response.ok) {
-    throw new Error("Unable to load menu and dishes");
-  }
+export const getCatalog = async () => {
+    const response = await api.get("/api/catalog");
+    return response.data.data;
+};
 
-  const result = await response.json();
+export type DishPayload = {
+    name: string;
+    description: string;
+    price: number;
+    categoryName: string;
+    image: string;
+};
 
-  if (!result.success) {
-    throw new Error(result.message || "Unable to load menu and dishes");
-  }
+export const addDish = async (dishData: DishPayload) => {
+    const response = await api.post("/api/catalog", dishData);
+    return response.data;
+};
 
-  return result.data;
+export const updateDish = async (id: string, dishData: DishPayload) => {
+    const response = await api.put(`/api/catalog/${id}`, dishData);
+    return response.data;
+};
+
+export const deleteDish = async (id: string) => {
+    const response = await api.delete(`/api/catalog/${id}`);
+    return response.data;
 };

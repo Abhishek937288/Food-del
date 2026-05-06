@@ -5,9 +5,14 @@ export const StoreContext = createContext<any>(null);
 
 const StoreContextProvider = (props: { children: ReactNode }) => {
   const [cartItem, setCartItem] = useState<{ [key: string]: number }>({});
-  const url = "http://localhost:4000";
+  const url = import.meta.env.VITE_BACKEND_URL || "http://localhost:5050";
   const [token, setToken] = useState("");
+  const [user, setUser] = useState<any>(null);
   const [food_list, setFoodList] = useState<any[]>([]);
+  const [menu_list, setMenuList] = useState<any[]>([]);
+  const [promoCode, setPromoCode] = useState<string>("");
+
+  const isAdmin = user?.role === "admin";
 
   const addToCart = async (itemId: string) => {
     if (!cartItem[itemId]) {
@@ -61,6 +66,15 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
 
   useEffect(() => {
     async function loadData() {
+      try {
+        const response = await axios.get(url + "/api/me", { withCredentials: true });
+        if (response.data) {
+          setUser(response.data);
+        }
+      } catch (error) {
+        console.error("Not logged in");
+      }
+
       const storedToken = localStorage.getItem("token");
       if (storedToken) {
         setToken(storedToken);
@@ -75,12 +89,19 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
     cartItem,
     setCartItem,
     setFoodList,
+    menu_list,
+    setMenuList,
     addToCart,
     removeFromCart,
     getTotalCartAmount,
     url,
     token,
-    setToken
+    setToken,
+    user,
+    setUser,
+    isAdmin,
+    promoCode,
+    setPromoCode,
   };
 
   return (

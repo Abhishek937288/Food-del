@@ -10,13 +10,16 @@ import { LoaderCircle } from 'lucide-react'
 const Home = () => {
   const [category, setCategory] = useState("All");
   const { catalog, loading, error, success, errorMessage, refetch } = useCatalog();
-  const { setFoodList } = useContext(StoreContext);
+  const { setFoodList, setMenuList } = useContext(StoreContext);
 
   useEffect(() => {
     if (catalog?.food_list) {
       setFoodList(catalog.food_list);
     }
-  }, [catalog, setFoodList]);
+    if (catalog?.menu_list) {
+      setMenuList(catalog.menu_list);
+    }
+  }, [catalog, setFoodList, setMenuList]);
 
   return (
     <div>

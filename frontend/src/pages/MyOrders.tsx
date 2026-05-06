@@ -9,15 +9,17 @@ const MyOrders = () => {
     const [data, setData] = useState([]);
 
     const fetchOrders = React.useCallback(async () => {
-        const response = await axios.post(url + "/api/order/userorders", {}, { headers: { token } });
-        setData(response.data.data);
-    }, [url, token]);
+        try {
+            const response = await axios.post(url + "/api/order/userorders", {}, { withCredentials: true });
+            setData(response.data.data);
+        } catch (error) {
+            console.error("Error fetching orders:", error);
+        }
+    }, [url]);
 
     useEffect(() => {
-        if (token) {
-            fetchOrders();
-        }
-    }, [token, fetchOrders])
+        fetchOrders();
+    }, [fetchOrders])
 
     return (
         <div className='my-orders my-[50px] mx-0'>

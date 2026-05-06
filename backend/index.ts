@@ -4,11 +4,14 @@ import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
 import catalogRouter from "./routes/catalogRoute";
 import cartRouter from "./routes/cartRoute";
+import orderRouter from "./routes/orderRoute";
+import { stripeWebhook } from "./controllers/stripeWebhookController";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
 const allowedOrigins = new Set([
   process.env.FRONTEND_URL || "http://localhost:5173",
+  "http://localhost:5174",
 ]);
 
 app.use((req, res, next) => {
@@ -25,7 +28,7 @@ app.use((req, res, next) => {
     res.setHeader(
       "Access-Control-Allow-Headers",
       req.headers["access-control-request-headers"] ||
-        "Content-Type, Authorization",
+        "Content-Type, Authorization, Stripe-Signature",
     );
   }
 
@@ -36,13 +39,19 @@ app.use((req, res, next) => {
   next();
 });
 
-app.all("/api/auth/{*auth}", toNodeHandler(auth));
+// Stripe webhook requires the raw body to verify the signature.
+// This must come BEFORE express.json() middleware
+app.post("/api/webhooks/stripe", express.raw({ type: "application/json" }), stripeWebhook);
 
 app.use(express.json());
+
+app.all("/api/auth/{*auth}", toNodeHandler(auth));
 
 app.use("/api/catalog", catalogRouter);
 
 app.use("/api/cart", cartRouter);
+
+app.use("/api/order", orderRouter);
 
 app.get("/api/me", async (req, res) => {
   const session = await auth.api.getSession({

@@ -8,16 +8,26 @@ const Verify = () => {
     const [searchParams] = useSearchParams();
     const success = searchParams.get("success")
     const orderId = searchParams.get("orderId")
-    const { url } = useContext(StoreContext);
+    const { url, token } = useContext(StoreContext);
     const navigate = useNavigate();
 
     const verifyPayment = React.useCallback(async () => {
-        const response = await axios.post(url + "/api/order/verify", { success, orderId });
-        if (response.data.success) {
-            navigate("/myorders");
-        }
-        else {
-            navigate("/")
+        try {
+            const response = await axios.post(
+                url + "/api/order/verify",
+                { success, orderId },
+                { withCredentials: true }
+            );
+
+            if (response.data.success) {
+                navigate("/myorders");
+            }
+            else {
+                navigate("/")
+            }
+        } catch (error) {
+            console.error("Verify payment error:", error);
+            navigate("/");
         }
     }, [url, success, orderId, navigate]);
 

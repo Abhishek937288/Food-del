@@ -1,17 +1,30 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { ShoppingCart, Minus, Plus } from "lucide-react";
+import { ShoppingCart, Minus, Plus, Pencil, Trash2 } from "lucide-react";
 import { useSession } from "../lib/authClient";
 import useCart from "../hooks/useCart";
+import { FoodItem } from "../types/catalogTypes";
 
-const Fooditem = ({ item }: { item: any }) => {
+const Fooditem = ({
+  item,
+  onEdit,
+  onDelete,
+  adminMutationLoading,
+}: {
+  item: FoodItem;
+  onEdit?: (item: FoodItem) => void;
+  onDelete?: (id: string) => void;
+  adminMutationLoading?: boolean;
+}) => {
   const navigate = useNavigate();
-  const { data: session, isLoading: sessionLoading } = useSession();
+  const { data: session, isPending: sessionLoading } = useSession();
   const { cart, addToCart, adding, removeFromCart, removing } = useCart();
 
-  const { id, name, price, description, image } = item;
+  const isAdmin = (session?.user as { role?: string } | undefined)?.role === "admin";
+  const { id, _id, name, price, description, image } = item;
+  const itemId = id || _id;
 
-  const cartItem = cart.find((c) => c.foodItemId === id);
+  const cartItem = cart.find((c) => c.foodItemId === itemId);
   const quantity = cartItem?.quantity || 0;
 
   const handleAddToCart = () => {
@@ -20,7 +33,7 @@ const Fooditem = ({ item }: { item: any }) => {
       navigate("/login");
       return;
     }
-    addToCart({ foodItemId: id });
+    addToCart({ foodItemId: itemId });
   };
 
   return (
@@ -35,6 +48,33 @@ const Fooditem = ({ item }: { item: any }) => {
         <div className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-2 text-sm font-semibold text-slate-950 shadow-sm">
           ${price}
         </div>
+
+        {isAdmin && (
+          <div className="absolute left-4 top-4 flex gap-2">
+            <button 
+                onClick={(e) => { 
+                  e.stopPropagation();
+                  if (adminMutationLoading) return;
+                  onEdit?.(item); 
+                }}
+                disabled={adminMutationLoading}
+                className="p-2 bg-white/90 hover:bg-white text-blue-600 rounded-full shadow-md transition-all hover:scale-110 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Pencil size={16} />
+            </button>
+            <button 
+                onClick={(e) => { 
+                  e.stopPropagation();
+                  if (adminMutationLoading) return;
+                  onDelete?.(itemId); 
+                }}
+                disabled={adminMutationLoading}
+                className="p-2 bg-white/90 hover:bg-white text-red-600 rounded-full shadow-md transition-all hover:scale-110 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Trash2 size={16} />
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="space-y-4 p-6">
@@ -55,7 +95,7 @@ const Fooditem = ({ item }: { item: any }) => {
             <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-2 py-2">
               <button
                 type="button"
-                onClick={() => removeFromCart({ foodItemId: id })}
+                onClick={() => removeFromCart({ foodItemId: itemId })}
                 disabled={removing || sessionLoading}
                 className="rounded-full bg-white p-2 text-slate-700 transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
               >

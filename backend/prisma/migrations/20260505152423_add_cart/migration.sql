@@ -6,7 +6,7 @@
 
 */
 -- DropForeignKey
-ALTER TABLE "Post" DROP CONSTRAINT "Post_authorId_fkey";
+ALTER TABLE "Post" DROP CONSTRAINT IF EXISTS "Post_authorId_fkey";
 
 -- AlterTable
 ALTER TABLE "Post" ALTER COLUMN "authorId" SET DATA TYPE TEXT;

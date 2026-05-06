@@ -1,10 +1,13 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import useCart from "../hooks/useCart";
+import { StoreContext } from "../context/StoreContext";
 
 const Cart = () => {
   const navigate = useNavigate();
   const { cart, loading, removeFromCart, removing } = useCart();
+  const { promoCode, setPromoCode } = React.useContext(StoreContext);
+  const [promoInput, setPromoInput] = React.useState(promoCode || "");
 
   const getTotalCartAmount = () => {
     return cart.reduce((total, item) => total + item.total, 0);
@@ -72,7 +75,8 @@ const Cart = () => {
           </div>
           <button
             onClick={() => navigate("/order")}
-            className="border-none text-white bg-primary w-full md:w-[max(15vw,200px)] py-[12px] rounded-[4px] cursor-pointer text-[14px]"
+            disabled={removing}
+            className="border-none text-white bg-primary w-full md:w-[max(15vw,200px)] py-[12px] rounded-[4px] cursor-pointer text-[14px] disabled:cursor-not-allowed disabled:opacity-60"
           >
             PROCEED TO CHECKOUT
           </button>
@@ -87,8 +91,14 @@ const Cart = () => {
                 type="text"
                 placeholder="Promo Code"
                 className="bg-transparent border-none outline-none pl-[10px] py-[12px] flex-1 min-w-[150px]"
+                value={promoInput}
+                onChange={(e) => setPromoInput(e.target.value)}
               />
-              <button className="w-[max(10vw,100px)] py-[12px] px-[5px] bg-black border-none text-white rounded-[4px] cursor-pointer">
+              <button
+                type="button"
+                onClick={() => setPromoCode(promoInput.trim())}
+                className="w-[max(10vw,100px)] py-[12px] px-[5px] bg-black border-none text-white rounded-[4px] cursor-pointer"
+              >
                 Submit
               </button>
             </div>
