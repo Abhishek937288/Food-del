@@ -11,11 +11,14 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 
 const allowedOrigins = new Set([
-  process.env.FRONTEND_URL || "http://localhost:5173",
+  process.env.FRONTEND_URL,
+  "http://localhost:5173",
   "http://localhost:5174",
-]);
+].filter(Boolean) as string[]);
 
-app.use((req, res, next) => {
+console.log("Allowed CORS origins:", [...allowedOrigins]);
+
+function setCorsHeaders(req: express.Request, res: express.Response) {
   const origin = req.headers.origin;
 
   if (origin && allowedOrigins.has(origin)) {
@@ -32,6 +35,11 @@ app.use((req, res, next) => {
         "Content-Type, Authorization, Stripe-Signature",
     );
   }
+}
+
+// CORS middleware — must run before everything
+app.use((req, res, next) => {
+  setCorsHeaders(req, res);
 
   if (req.method === "OPTIONS") {
     return res.sendStatus(204);
@@ -49,6 +57,12 @@ app.post(
 );
 
 app.use(express.json());
+
+// Handle OPTIONS for auth routes explicitly, before better-auth intercepts
+app.options("/api/auth/{*auth}", (req, res) => {
+  setCorsHeaders(req, res);
+  return res.sendStatus(204);
+});
 
 // Inject session token from Authorization header into cookie for better-auth
 app.all("/api/auth/{*auth}", (req, _res, next) => {
