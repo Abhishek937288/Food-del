@@ -10,8 +10,11 @@ import { stripeWebhook } from "./controllers/stripeWebhookController";
 const app = express();
 const PORT = process.env.PORT || 8080;
 
+const frontendUrl = process.env.FRONTEND_URL;
+console.log("FRONTEND_URL env:", frontendUrl);
+
 const allowedOrigins = new Set([
-  process.env.FRONTEND_URL,
+  frontendUrl,
   "http://localhost:5173",
   "http://localhost:5174",
 ].filter(Boolean) as string[]);
@@ -20,6 +23,7 @@ console.log("Allowed CORS origins:", [...allowedOrigins]);
 
 function setCorsHeaders(req: express.Request, res: express.Response) {
   const origin = req.headers.origin;
+  console.log("Request origin:", origin, "| Match:", origin ? allowedOrigins.has(origin) : false);
 
   if (origin && allowedOrigins.has(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
@@ -58,12 +62,6 @@ app.post(
 
 app.use(express.json());
 
-// Handle OPTIONS for auth routes explicitly, before better-auth intercepts
-app.options("/api/auth/{*auth}", (req, res) => {
-  setCorsHeaders(req, res);
-  return res.sendStatus(204);
-});
-
 // Inject session token from Authorization header into cookie for better-auth
 app.all("/api/auth/{*auth}", (req, _res, next) => {
   const authHeader = req.headers.authorization;
@@ -96,6 +94,15 @@ app.get("/api/me", async (req, res) => {
   }
 
   res.json(session.user);
+});
+
+// Debug endpoint — hit this to verify env vars are loaded
+app.get("/api/debug/cors", (req, res) => {
+  res.json({
+    FRONTEND_URL: process.env.FRONTEND_URL,
+    allowedOrigins: [...allowedOrigins],
+    requestOrigin: req.headers.origin,
+  });
 });
 
 app.listen(PORT, () => {
