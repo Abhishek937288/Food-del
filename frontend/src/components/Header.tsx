@@ -1,63 +1,71 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Clock, Star, Truck } from "lucide-react";
 
 const Header = () => {
   const heroImage =
-    "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1400&h=700&fit=crop&q=80";
+    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&h=800&fit=crop&q=85";
 
   return (
-    <section className="relative overflow-hidden rounded-[30px] bg-slate-950/80 shadow-2xl shadow-slate-900/30">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),_transparent_45%),linear-gradient(to_bottom_right,_rgba(15,23,42,0.75),_rgba(15,23,42,0.35))]" />
+    <section className="relative overflow-hidden rounded-[32px] shadow-2xl shadow-slate-900/20 my-6">
+      {/* Background image */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center scale-105"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
+      {/* Gradient overlays */}
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
 
-      <div className="relative mx-auto flex min-h-[420px] max-w-[1180px] flex-col justify-center gap-10 px-6 py-12 text-white sm:px-10 lg:px-16">
-        <div className="max-w-2xl space-y-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-white/90 shadow-lg shadow-slate-950/40">
-            Fresh food, fast delivery
+      <div className="relative mx-auto flex min-h-[380px] max-w-[1180px] flex-col justify-between gap-6 px-5 py-10 sm:px-10 sm:min-h-[460px] lg:px-14 lg:min-h-[540px]">
+        {/* Top badge */}
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-white/90 backdrop-blur-sm">
+            🍽️ &nbsp; Fresh &nbsp;·&nbsp; Fast &nbsp;·&nbsp; Delicious
           </span>
-          <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Delicious meals delivered straight to your door.
-          </h1>
-          <p className="text-base text-slate-100/85 sm:text-lg leading-relaxed max-w-xl">
-            Discover curated dishes from top kitchens, delivered hot and ready.
-            Choose from a premium menu designed to satisfy every craving.
-          </p>
-          <a
-            href="#explore-menu"
-            className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-semibold text-slate-950 transition hover:bg-slate-100 shadow-lg shadow-slate-950/20"
-          >
-            View menu <ArrowRight className="h-4 w-4" />
-          </a>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
-          {[
-            {
-              title: "Fast Delivery",
-              subtitle: "Hot meals in under 30 minutes",
-            },
-            {
-              title: "Chef curated",
-              subtitle: "Signature dishes from top chefs",
-            },
-            {
-              title: "Secure payment",
-              subtitle: "Safe & easy checkout experience",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-[24px] border border-white/10 bg-slate-950/70 p-6 shadow-xl shadow-slate-950/25 backdrop-blur-xl"
+        {/* Main content */}
+        <div className="max-w-2xl space-y-5">
+          <h1 className="text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Your favourite food,{" "}
+            <span className="text-primary">delivered hot</span> to your door.
+          </h1>
+          <p className="text-base leading-relaxed text-slate-200/80 sm:text-lg max-w-xl">
+            Explore hundreds of dishes from top local kitchens. Order in seconds,
+            track in real time, and enjoy every bite.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a
+              href="#explore-menu"
+              className="inline-flex items-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/40 transition hover:bg-primary-dark hover:-translate-y-0.5"
             >
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-200/80">
-                {item.title}
-              </p>
-              <p className="mt-3 text-sm leading-6 text-slate-100/80">
-                {item.subtitle}
-              </p>
+              Explore menu <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#app-download"
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              Download the app
+            </a>
+          </div>
+        </div>
+
+        {/* Stats bar */}
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:gap-4">
+          {[
+            { icon: <Clock className="h-4 w-4" />, value: "< 30 min", label: "Avg delivery" },
+            { icon: <Star className="h-4 w-4" />, value: "4.9 ★", label: "Customer rating" },
+            { icon: <Truck className="h-4 w-4" />, value: "Free", label: "On first order" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col gap-1 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3.5 backdrop-blur-md sm:flex-row sm:items-center sm:gap-3"
+            >
+              <span className="text-primary">{stat.icon}</span>
+              <div>
+                <p className="text-sm font-bold text-white">{stat.value}</p>
+                <p className="text-xs text-slate-400">{stat.label}</p>
+              </div>
             </div>
           ))}
         </div>

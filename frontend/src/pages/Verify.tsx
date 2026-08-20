@@ -64,7 +64,7 @@ const Verify = () => {
           </p>
         </div>
       ) : (
-        <div className="max-w-[520px] w-full rounded-[16px] border border-gray-200 bg-white p-8 shadow-lg">
+        <div className="w-full max-w-[520px] rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-lg">
           <h1
             className={`text-2xl font-semibold mb-4 ${status === "success" ? "text-emerald-600" : "text-red-600"}`}
           >

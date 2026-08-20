@@ -287,10 +287,17 @@ export const userOrders = async (req: Request, res: Response) => {
       data: orders.map((order) => ({
         id: order.id,
         amount: order.total,
+        total: order.total,
+        subtotal: order.subtotal,
+        deliveryFee: order.deliveryFee,
         status: order.status,
+        createdAt: order.createdAt,
+        stripeCheckoutSessionId: order.stripeCheckoutSessionId,
         items: order.items.map((it) => ({
           name: it.name,
           quantity: it.quantity,
+          unitPrice: it.unitPrice,
+          lineTotal: it.lineTotal,
         })),
       })),
     });
@@ -299,5 +306,116 @@ export const userOrders = async (req: Request, res: Response) => {
     return res
       .status(500)
       .json({ success: false, message: "Failed to load orders" });
+  }
+};
+
+export const retryPayment = async (req: Request, res: Response) => {
+  try {
+    const userId = (req as any).user?.id as string | undefined;
+    if (!userId) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Authentication required" });
+    }
+
+    const { orderId } = req.body as { orderId?: string };
+    if (!orderId) {
+      return res
+        .status(400)
+        .json({ success: false, message: "orderId is required" });
+    }
+
+    const order = await prisma.order.findUnique({
+      where: { id: orderId },
+      include: { items: true },
+    });
+
+    if (!order || order.userId !== userId) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Order not found" });
+    }
+
+    if (order.status !== "PENDING") {
+      return res
+        .status(400)
+        .json({ success: false, message: "Only pending orders can be retried" });
+    }
+
+    // Create a new Stripe checkout session for the same order
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      payment_method_types: ["card"],
+      line_items: [
+        {
+          price_data: {
+            currency: "usd",
+            product_data: { name: "Food order" },
+            unit_amount: order.total * 100,
+          },
+          quantity: 1,
+        },
+      ],
+      allow_promotion_codes: true,
+      success_url: `${frontendUrl}/verify?success=true&orderId=${encodeURIComponent(order.id)}`,
+      cancel_url: `${frontendUrl}/verify?success=false&orderId=${encodeURIComponent(order.id)}`,
+      metadata: { orderId: order.id, userId },
+    });
+
+    await prisma.order.update({
+      where: { id: orderId },
+      data: { stripeCheckoutSessionId: session.id },
+    });
+
+    return res.json({ success: true, session_url: session.url });
+  } catch (error) {
+    console.error("Retry payment failed:", error);
+    return res
+      .status(500)
+      .json({ success: false, message: "Failed to create retry session" });
+  }
+};
+
+export const cancelOrder = async (req: Request, res: Response) => {
+  try {
+    const userId = (req as any).user?.id as string | undefined;
+    if (!userId) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Authentication required" });
+    }
+
+    const { orderId } = req.body as { orderId?: string };
+    if (!orderId) {
+      return res
+        .status(400)
+        .json({ success: false, message: "orderId is required" });
+    }
+
+    const order = await prisma.order.findUnique({ where: { id: orderId } });
+
+    if (!order || order.userId !== userId) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Order not found" });
+    }
+
+    if (order.status !== "PENDING") {
+      return res
+        .status(400)
+        .json({ success: false, message: "Only pending orders can be cancelled" });
+    }
+
+    await prisma.order.update({
+      where: { id: orderId },
+      data: { status: "CANCELLED" },
+    });
+
+    return res.json({ success: true, message: "Order cancelled" });
+  } catch (error) {
+    console.error("Cancel order failed:", error);
+    return res
+      .status(500)
+      .json({ success: false, message: "Failed to cancel order" });
   }
 };

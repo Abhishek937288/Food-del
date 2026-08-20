@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5050";
+const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
 
 const api = axios.create({
     baseURL: backendUrl,

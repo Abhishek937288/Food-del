@@ -16,6 +16,16 @@ const prisma = new PrismaClient({
 
 const githubClientId = process.env.GITHUB_CLIENT_ID;
 const githubClientSecret = process.env.GITHUB_CLIENT_SECRET;
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+const socialProviders: Record<string, { clientId: string; clientSecret: string }> = {};
+if (githubClientId && githubClientSecret) {
+  socialProviders.github = { clientId: githubClientId, clientSecret: githubClientSecret };
+}
+if (googleClientId && googleClientSecret) {
+  socialProviders.google = { clientId: googleClientId, clientSecret: googleClientSecret };
+}
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
@@ -36,12 +46,5 @@ export const auth = betterAuth({
     },
   },
   socialProviders:
-    githubClientId && githubClientSecret
-      ? {
-          github: {
-            clientId: githubClientId,
-            clientSecret: githubClientSecret,
-          },
-        }
-      : undefined,
+    Object.keys(socialProviders).length > 0 ? socialProviders : undefined,
 });

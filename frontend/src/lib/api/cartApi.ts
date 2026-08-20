@@ -1,6 +1,6 @@
 import { CartItem, AddToCartRequest } from "../../types/cartTypes";
 
-const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5050";
+const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
 
 export const addToCart = async (data: AddToCartRequest): Promise<void> => {
   const response = await fetch(`${backendUrl}/api/cart/add`, {

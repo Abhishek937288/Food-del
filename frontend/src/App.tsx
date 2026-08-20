@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import PlaceOrder from "./pages/PlaceOrder";
@@ -13,14 +14,26 @@ import { Toaster } from "react-hot-toast";
 
 const App = () => {
   const [showlogin, setShowlogin] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
   return (
     <>
       <Toaster position="top-center" />
+      <ScrollToTop />
       {showlogin ? <LoginPopup setShowlogin={setShowlogin} /> : <></>}
-      <div className="w-[80%] mx-auto min-h-screen">
-        <Navbar setShowlogin={setShowlogin} />
+      <div className="w-[92%] max-w-screen-xl mx-auto min-h-screen">
+        <Navbar
+          setShowlogin={setShowlogin}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+        />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route
+            path="/"
+            element={
+              <Home searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+            }
+          />
           <Route path="/cart" element={<Cart />} />
           <Route path="/order" element={<PlaceOrder />} />
           <Route path="/verify" element={<Verify />} />

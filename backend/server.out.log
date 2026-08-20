@@ -2,4 +2,6 @@
 > backend@1.0.0 dev
 > tsx index.ts
 
-port is running on 5050
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+port is running on 8080

@@ -5,7 +5,7 @@ export const StoreContext = createContext<any>(null);
 
 const StoreContextProvider = (props: { children: ReactNode }) => {
   const [cartItem, setCartItem] = useState<{ [key: string]: number }>({});
-  const url = import.meta.env.VITE_BACKEND_URL || "http://localhost:5050";
+  const url = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
   const [token, setToken] = useState("");
   const [user, setUser] = useState<any>(null);
   const [food_list, setFoodList] = useState<any[]>([]);

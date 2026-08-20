@@ -1,4 +1,5 @@
-(node:11844) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+npm warn Unknown builtin config "globalignorefile". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+(node:56709) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
 In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
 
 To prepare for this change:
@@ -7,3 +8,5 @@ To prepare for this change:
 
 See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
 (Use `node --trace-warnings ...` to show where the warning was created)
+[2m2026-08-20T07:39:01.792Z[0m [31mERROR[0m [1m[Better Auth]:[0m Provider not found. Make sure to add the provider in your auth config { provider: 'google' }
+[2m2026-08-20T07:45:38.611Z[0m [33mWARN[0m [1m[Better Auth]:[0m User not found
