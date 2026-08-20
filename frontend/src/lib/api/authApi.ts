@@ -1,8 +1,5 @@
-// import axios from "axios";
-import { authClient } from "../../lib/authClient";
+import { authClient, setAuthToken } from "../../lib/authClient";
 import { SignupForm, SignIn } from "../../types/authTypes";
-
-// const backendUrl=  import.meta.env.VITE_BACKEND_URL || "http://localhost:5050";
 
 export const signUp = async (authForm: SignupForm) => {
   const res = await authClient.signUp.email({
@@ -13,7 +10,11 @@ export const signUp = async (authForm: SignupForm) => {
   if (res.error) {
     throw new Error(res.error.message);
   }
-  return res.data;
+  const data = res.data as any;
+  if (data?.session?.token) {
+    setAuthToken(data.session.token);
+  }
+  return data;
 };
 
 export const signIn = async (authForm: SignIn) => {
@@ -24,5 +25,9 @@ export const signIn = async (authForm: SignIn) => {
   if (res.error) {
     throw new Error(res.error.message);
   }
-  return res.data;
+  const data = res.data as any;
+  if (data?.session?.token) {
+    setAuthToken(data.session.token);
+  }
+  return data;
 };

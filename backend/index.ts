@@ -50,7 +50,15 @@ app.post(
 
 app.use(express.json());
 
-app.all("/api/auth/{*auth}", toNodeHandler(auth));
+// Inject session token from Authorization header into cookie for better-auth
+app.all("/api/auth/{*auth}", (req, _res, next) => {
+  const authHeader = req.headers.authorization;
+  if (authHeader?.startsWith("Bearer ")) {
+    const token = authHeader.slice(7);
+    req.headers.cookie = `better-auth.session_token=${token}`;
+  }
+  next();
+}, toNodeHandler(auth));
 
 app.use("/api/catalog", catalogRouter);
 
@@ -59,6 +67,12 @@ app.use("/api/cart", cartRouter);
 app.use("/api/order", orderRouter);
 
 app.get("/api/me", async (req, res) => {
+  const authHeader = req.headers.authorization;
+  if (authHeader?.startsWith("Bearer ")) {
+    const token = authHeader.slice(7);
+    req.headers.cookie = `better-auth.session_token=${token}`;
+  }
+
   const session = await auth.api.getSession({
     headers: fromNodeHeaders(req.headers),
   });

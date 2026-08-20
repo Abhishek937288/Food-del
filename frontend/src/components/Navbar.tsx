@@ -2,7 +2,7 @@ import React, { useState, useContext, useRef, useEffect } from "react";
 import { assets } from "../assets/assets";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { StoreContext } from "../context/StoreContext";
-import { useSession, signOut } from "../lib/authClient";
+import { useSession, signOut, removeAuthToken } from "../lib/authClient";
 import { Search, X, ShoppingBag, Menu, ChevronDown, User, LogOut, Package, ChefHat } from "lucide-react";
 
 const POPULAR_TAGS = ["Pizza", "Burger", "Biryani", "Pasta", "Rolls", "Salad"];
@@ -115,6 +115,7 @@ const Navbar = ({
   };
 
   const logout = async () => {
+    removeAuthToken();
     await signOut();
     navigate("/");
   };

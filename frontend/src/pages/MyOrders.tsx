@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { StoreContext } from "../context/StoreContext";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { getAuthToken } from "../lib/authClient";
 import {
   Package,
   RefreshCw,
@@ -61,7 +62,7 @@ const MyOrders = () => {
         const response = await axios.post(
           url + "/api/order/userorders",
           {},
-          { withCredentials: true },
+          { headers: getAuthToken() ? { Authorization: `Bearer ${getAuthToken()}` } : {} },
         );
         setData(response.data.data || []);
       } catch (err) {
@@ -85,7 +86,7 @@ const MyOrders = () => {
       const response = await axios.post(
         url + "/api/order/retry",
         { orderId },
-        { withCredentials: true },
+        { headers: getAuthToken() ? { Authorization: `Bearer ${getAuthToken()}` } : {} },
       );
       if (response.data.success && response.data.session_url) {
         window.location.href = response.data.session_url;
@@ -110,7 +111,7 @@ const MyOrders = () => {
       const response = await axios.post(
         url + "/api/order/cancel",
         { orderId },
-        { withCredentials: true },
+        { headers: getAuthToken() ? { Authorization: `Bearer ${getAuthToken()}` } : {} },
       );
       if (response.data.success) {
         setData((prev) => prev.filter((o) => o.id !== orderId));

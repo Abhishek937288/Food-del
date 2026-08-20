@@ -1,6 +1,5 @@
-import React, { ChangeEvent, FormEvent, useContext, useState } from "react";
+import React, { ChangeEvent, FormEvent, useState } from "react";
 import { assets } from "../assets/assets";
-import { StoreContext } from "../context/StoreContext";
 import useSignin from "../hooks/useSignin";
 import useSignup from "../hooks/useSignup";
 import { authClient } from "../lib/authClient";
@@ -16,7 +15,6 @@ const LoginPopup = ({
   onSuccess?: () => void;
   onClose?: () => void;
 }) => {
-  const { setToken } = useContext(StoreContext);
   const [currentstate, setCurrentstate] = useState<AuthMode>("Login");
   const [data, setData] = useState({
     name: "",
@@ -46,10 +44,6 @@ const LoginPopup = ({
     setData((data) => ({ ...data, [name]: value }));
   };
 
-  const syncToken = () => {
-    // Better-auth handles session via cookies, no need for localStorage
-  };
-
   const onLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -63,7 +57,6 @@ const LoginPopup = ({
         await signupMutationAsync(data);
       }
 
-      syncToken();
       setShowlogin(false);
       onSuccess?.();
     } catch {

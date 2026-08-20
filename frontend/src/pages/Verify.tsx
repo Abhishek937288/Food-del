@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { StoreContext } from "../context/StoreContext";
 import axios from "axios";
+import { getAuthToken } from "../lib/authClient";
 
 const Verify = () => {
   const [searchParams] = useSearchParams();
@@ -23,10 +24,11 @@ const Verify = () => {
     }
 
     try {
+      const token = getAuthToken();
       const response = await axios.post(
         url + "/api/order/verify",
         { success, orderId },
-        { withCredentials: true },
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
       );
 
       if (response.data.success) {

@@ -4,7 +4,7 @@ import useCart from "../hooks/useCart";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { useSession } from "../lib/authClient";
+import { useSession, getAuthToken } from "../lib/authClient";
 import { LoaderCircle, MapPin, ArrowRight } from "lucide-react";
 
 const PlaceOrder = () => {
@@ -71,10 +71,11 @@ const PlaceOrder = () => {
     }));
 
     try {
+      const token = getAuthToken();
       const response = await axios.post(
         url + "/api/order/place",
         { address: data, items: orderItems, amount: total, promoCode },
-        { withCredentials: true },
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
       );
 
       if (response.data.success) {

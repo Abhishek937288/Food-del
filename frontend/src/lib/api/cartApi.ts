@@ -1,14 +1,23 @@
 import { CartItem, AddToCartRequest } from "../../types/cartTypes";
+import { getAuthToken } from "../authClient";
 
 const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
+
+const authHeaders = (): Record<string, string> => {
+  const token = getAuthToken();
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
+};
 
 export const addToCart = async (data: AddToCartRequest): Promise<void> => {
   const response = await fetch(`${backendUrl}/api/cart/add`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
+    headers: authHeaders(),
     body: JSON.stringify(data),
   });
 
@@ -29,10 +38,7 @@ export const addToCart = async (data: AddToCartRequest): Promise<void> => {
 export const removeFromCart = async (data: AddToCartRequest): Promise<void> => {
   const response = await fetch(`${backendUrl}/api/cart/remove`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
+    headers: authHeaders(),
     body: JSON.stringify(data),
   });
 
@@ -52,7 +58,7 @@ export const removeFromCart = async (data: AddToCartRequest): Promise<void> => {
 
 export const getCart = async (): Promise<CartItem[]> => {
   const response = await fetch(`${backendUrl}/api/cart`, {
-    credentials: "include",
+    headers: authHeaders(),
   });
 
   if (!response.ok) {

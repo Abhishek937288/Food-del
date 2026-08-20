@@ -1,12 +1,12 @@
 import { createContext, useEffect, useState, ReactNode } from "react";
 import axios from "axios";
+import { getAuthToken } from "../lib/authClient";
 
 export const StoreContext = createContext<any>(null);
 
 const StoreContextProvider = (props: { children: ReactNode }) => {
   const [cartItem, setCartItem] = useState<{ [key: string]: number }>({});
   const url = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
-  const [token, setToken] = useState("");
   const [user, setUser] = useState<any>(null);
   const [food_list, setFoodList] = useState<any[]>([]);
   const [menu_list, setMenuList] = useState<any[]>([]);
@@ -14,18 +14,23 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
 
   const isAdmin = user?.role === "admin";
 
+  const authHeaders = (): { Authorization?: string } => {
+    const token = getAuthToken();
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  };
+
   const addToCart = async (itemId: string) => {
     if (!cartItem[itemId]) {
       setCartItem((prev) => ({ ...prev, [itemId]: 1 }));
     } else {
       setCartItem((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
     }
-    if (token) {
+    if (getAuthToken()) {
       try {
         await axios.post(
           url + "/api/cart/add",
           { itemId },
-          { headers: { token } },
+          { headers: authHeaders() },
         );
       } catch (error) {
         console.error("Error adding to cart:", error);
@@ -35,12 +40,12 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
 
   const removeFromCart = async (itemId: string) => {
     setCartItem((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }));
-    if (token) {
+    if (getAuthToken()) {
       try {
         await axios.post(
           url + "/api/cart/remove",
           { itemId },
-          { headers: { token } },
+          { headers: authHeaders() },
         );
       } catch (error) {
         console.error("Error removing from cart:", error);
@@ -61,13 +66,11 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
     return totalAmount;
   };
 
-  const loadCartData = async (token?: string) => {
+  const loadCartData = async () => {
     try {
-      const config: any = { withCredentials: true };
-      if (token) {
-        config.headers = { token };
-      }
-      const response = await axios.get(url + "/api/cart", config);
+      const response = await axios.get(url + "/api/cart", {
+        headers: authHeaders(),
+      });
       if (response.data.success) {
         const cartData = response.data.data || [];
         const cartMap = cartData.reduce(
@@ -90,22 +93,16 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
     async function loadData() {
       try {
         const response = await axios.get(url + "/api/me", {
-          withCredentials: true,
+          headers: authHeaders(),
         });
         if (response.data) {
           setUser(response.data);
         }
-      } catch (error) {
+      } catch {
         console.error("Not logged in");
       }
 
-      const storedToken = localStorage.getItem("token");
-      if (storedToken) {
-        setToken(storedToken);
-        await loadCartData(storedToken);
-      } else {
-        await loadCartData();
-      }
+      await loadCartData();
     }
     loadData();
   }, []);
@@ -121,8 +118,6 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
     removeFromCart,
     getTotalCartAmount,
     url,
-    token,
-    setToken,
     user,
     setUser,
     isAdmin,
