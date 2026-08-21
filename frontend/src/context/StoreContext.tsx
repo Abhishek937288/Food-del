@@ -67,6 +67,7 @@ const StoreContextProvider = (props: { children: ReactNode }) => {
   };
 
   const loadCartData = async () => {
+    if (!getAuthToken()) return;
     try {
       const response = await axios.get(url + "/api/cart", {
         headers: authHeaders(),

@@ -16,16 +16,15 @@ export const removeAuthToken = (): void => {
   localStorage.removeItem(TOKEN_KEY);
 };
 
-const authFetch: typeof fetch = (input, init) => {
+export const authFetch: typeof fetch = (input, init) => {
   const token = getAuthToken();
+  const headers = new Headers(
+    init?.headers ?? (input instanceof Request ? input.headers : undefined)
+  );
   if (token) {
-    init = init || {};
-    init.headers = {
-      ...init.headers,
-      Authorization: `Bearer ${token}`,
-    };
+    headers.set("Authorization", `Bearer ${token}`);
   }
-  return fetch(input, init);
+  return fetch(input, { ...init, headers });
 };
 
 export const authClient = createAuthClient({
