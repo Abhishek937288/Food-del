@@ -19,11 +19,18 @@ export function injectTokenFromAuthHeader(req: Request) {
     .update(token)
     .digest("base64");
   const signedValue = encodeURIComponent(`${token}.${signature}`);
-  const sessionCookie = `better-auth.session_token=${signedValue}`;
+  // Production serves over HTTPS, so better-auth names its session cookie
+  // with the `__Secure-` prefix and requires an exact match (no fallback to
+  // the unprefixed name) when reading it back. Inject both forms so this
+  // works in dev (http, unprefixed) and production (https, prefixed).
+  const sessionCookies = [
+    `better-auth.session_token=${signedValue}`,
+    `__Secure-better-auth.session_token=${signedValue}`,
+  ].join("; ");
 
   req.headers.cookie = req.headers.cookie
-    ? `${req.headers.cookie}; ${sessionCookie}`
-    : sessionCookie;
+    ? `${req.headers.cookie}; ${sessionCookies}`
+    : sessionCookies;
 }
 
 export const requireAuth = async (
