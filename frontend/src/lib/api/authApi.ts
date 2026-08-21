@@ -11,8 +11,8 @@ export const signUp = async (authForm: SignupForm) => {
     throw new Error(res.error.message);
   }
   const data = res.data as any;
-  if (data?.session?.token) {
-    setAuthToken(data.session.token);
+  if (data?.token) {
+    setAuthToken(data.token);
   }
   return data;
 };
@@ -26,8 +26,8 @@ export const signIn = async (authForm: SignIn) => {
     throw new Error(res.error.message);
   }
   const data = res.data as any;
-  if (data?.session?.token) {
-    setAuthToken(data.session.token);
+  if (data?.token) {
+    setAuthToken(data.token);
   }
   return data;
 };

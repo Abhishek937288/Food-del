@@ -2,6 +2,7 @@ import express from "express";
 import "dotenv/config";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
+import { injectTokenFromAuthHeader } from "./lib/authMiddleware";
 import catalogRouter from "./routes/catalogRoute";
 import cartRouter from "./routes/cartRoute";
 import orderRouter from "./routes/orderRoute";
@@ -16,7 +17,7 @@ console.log("FRONTEND_URL env:", frontendUrl);
 const allowedOrigins = new Set([
   frontendUrl,
   "http://localhost:5173",
-  "http://localhost:5174",
+ 
 ].filter(Boolean) as string[]);
 
 console.log("Allowed CORS origins:", [...allowedOrigins]);
@@ -64,11 +65,7 @@ app.use(express.json());
 
 // Inject session token from Authorization header into cookie for better-auth
 app.all("/api/auth/{*auth}", (req, _res, next) => {
-  const authHeader = req.headers.authorization;
-  if (authHeader?.startsWith("Bearer ")) {
-    const token = authHeader.slice(7);
-    req.headers.cookie = `better-auth.session_token=${token}`;
-  }
+  injectTokenFromAuthHeader(req);
   next();
 }, toNodeHandler(auth));
 
@@ -79,11 +76,7 @@ app.use("/api/cart", cartRouter);
 app.use("/api/order", orderRouter);
 
 app.get("/api/me", async (req, res) => {
-  const authHeader = req.headers.authorization;
-  if (authHeader?.startsWith("Bearer ")) {
-    const token = authHeader.slice(7);
-    req.headers.cookie = `better-auth.session_token=${token}`;
-  }
+  injectTokenFromAuthHeader(req);
 
   const session = await auth.api.getSession({
     headers: fromNodeHeaders(req.headers),
@@ -96,14 +89,6 @@ app.get("/api/me", async (req, res) => {
   res.json(session.user);
 });
 
-// Debug endpoint — hit this to verify env vars are loaded
-app.get("/api/debug/cors", (req, res) => {
-  res.json({
-    FRONTEND_URL: process.env.FRONTEND_URL,
-    allowedOrigins: [...allowedOrigins],
-    requestOrigin: req.headers.origin,
-  });
-});
 
 app.listen(PORT, () => {
   console.log(`port is running on ${PORT}`);
