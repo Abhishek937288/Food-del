@@ -70,7 +70,10 @@ export const stripeWebhook = async (req: Request, res: Response) => {
     const paymentStatus =
       session.payment_status ??
       (eventType === "checkout.session.completed" ? "paid" : "unpaid");
-    const nextStatus = paymentStatus === "paid" ? "PAID" : "PENDING";
+    const nextStatus =
+      paymentStatus === "paid" || paymentStatus === "no_payment_required"
+        ? "PAID"
+        : "PENDING";
 
     console.log(
       "Updating order",

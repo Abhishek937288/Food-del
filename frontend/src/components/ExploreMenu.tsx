@@ -1,6 +1,7 @@
 import React from "react";
 import { MenuItem } from "../types/catalogTypes";
-import { ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
+import { TomatoIcon, TomatoLeaf } from "./TomatoIcon";
 
 const ExploreMenu = ({
   category,
@@ -16,13 +17,13 @@ const ExploreMenu = ({
       {/* Section header */}
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-text">
             Browse categories
           </p>
-          <h2 className="text-3xl font-bold text-slate-950 sm:text-4xl">
+          <h2 className="text-3xl font-bold text-ink sm:text-4xl">
             Explore our menu
           </h2>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-500">
+          <p className="max-w-lg text-sm leading-relaxed text-ink-muted">
             From comfort classics to chef-inspired specialties — tap a category to
             filter dishes instantly.
           </p>
@@ -30,7 +31,7 @@ const ExploreMenu = ({
         {category !== "All" && (
           <button
             onClick={() => setCategory("All")}
-            className="flex items-center gap-1 text-sm font-medium text-primary hover:underline self-start sm:self-auto"
+            className="flex items-center gap-1 text-sm font-medium text-brand-text hover:underline self-start sm:self-auto"
           >
             Clear filter <ChevronRight className="h-4 w-4" />
           </button>
@@ -43,17 +44,21 @@ const ExploreMenu = ({
         <button
           type="button"
           onClick={() => setCategory("All")}
-          className={`shrink-0 flex flex-col items-center gap-2 rounded-2xl border px-5 py-4 transition-all duration-200 w-28 sm:w-auto ${
+          aria-pressed={category === "All"}
+          className={`group relative shrink-0 flex flex-col items-center gap-2 rounded-3xl border px-4 pb-4 pt-6 transition-all duration-200 w-28 sm:w-auto ${
             category === "All"
-              ? "border-primary bg-primary text-white shadow-lg shadow-primary/30"
-              : "border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:bg-primary/5"
+              ? "border-selected bg-selected text-on-selected shadow-lg shadow-shade/30"
+              : "border-line bg-tint text-ink motion-safe:hover:-translate-y-0.5 hover:border-tomato"
           }`}
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-2xl">
-            🍽️
+          {category === "All" && (
+            <Check className="absolute right-3 top-3 h-4 w-4" strokeWidth={3} aria-hidden="true" />
+          )}
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface">
+            <TomatoIcon className="h-11 w-11" />
           </div>
           <span className="text-sm font-semibold">All</span>
-          <span className={`text-xs ${category === "All" ? "text-white/70" : "text-slate-400"}`}>
+          <span className={`text-xs ${category === "All" ? "text-on-selected" : "text-ink-muted"}`}>
             Everything
           </span>
         </button>
@@ -69,33 +74,36 @@ const ExploreMenu = ({
                   prev === item.menu_name ? "All" : item.menu_name,
                 )
               }
-              className={`shrink-0 flex flex-col items-center gap-2 rounded-2xl border px-5 py-4 transition-all duration-200 w-28 sm:w-auto ${
+              aria-pressed={active}
+              className={`group relative shrink-0 flex flex-col items-center gap-2 rounded-3xl border px-4 pb-4 pt-6 transition-all duration-200 w-28 sm:w-auto ${
                 active
-                  ? "border-primary bg-primary text-white shadow-lg shadow-primary/30"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:bg-primary/5"
+                  ? "border-selected bg-selected text-on-selected shadow-lg shadow-shade/30"
+                  : "border-line bg-tint text-ink motion-safe:hover:-translate-y-0.5 hover:border-tomato"
               }`}
             >
-              <div
-                className={`relative flex h-12 w-12 items-center justify-center rounded-full overflow-hidden ${active ? "ring-2 ring-white/40" : "ring-1 ring-slate-100"}`}
-              >
+              {active && (
+                <Check className="absolute right-3 top-3 h-4 w-4" strokeWidth={3} aria-hidden="true" />
+              )}
+              <div className="relative h-16 w-16">
                 <img
-                  className="h-12 w-12 object-cover"
+                  className={`h-full w-full rounded-full border-2 border-surface object-cover ring-2 ${active ? "ring-on-selected" : "ring-tomato"}`}
                   src={item.menu_image}
-                  alt={item.menu_name}
+                  alt=""
                 />
+                <TomatoLeaf className="absolute -top-3 left-1/2 w-7 -translate-x-1/2 transition-transform duration-300 motion-safe:group-hover:rotate-12" />
               </div>
               <span className="text-sm font-semibold leading-tight text-center">
                 {item.menu_name_display || item.menu_name}
               </span>
-              <span className={`text-xs ${active ? "text-white/70" : "text-slate-400"}`}>
-                Tap to filter
+              <span className={`text-xs ${active ? "text-on-selected" : "text-ink-muted"}`}>
+                {active ? "Selected" : "Tap to filter"}
               </span>
             </button>
           );
         })}
       </div>
 
-      <hr className="mt-10 border-slate-100" />
+      <hr className="mt-10 border-line" />
     </section>
   );
 };

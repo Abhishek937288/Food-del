@@ -11,6 +11,7 @@ import Login from "./pages/Login";
 import Verify from "./pages/Verify";
 import MyOrders from "./pages/MyOrders";
 import { Toaster } from "react-hot-toast";
+import ChatBot from "./components/ChatBot";
 
 const App = () => {
   const [showlogin, setShowlogin] = useState(false);
@@ -18,7 +19,10 @@ const App = () => {
 
   return (
     <>
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        toastOptions={{ style: { background: "var(--surface)", color: "var(--ink)" } }}
+      />
       <ScrollToTop />
       {showlogin ? <LoginPopup setShowlogin={setShowlogin} /> : <></>}
       <div className="w-[92%] max-w-screen-xl mx-auto min-h-screen">
@@ -42,6 +46,7 @@ const App = () => {
         </Routes>
       </div>
       <Footer />
+      <ChatBot />
     </>
   );
 };

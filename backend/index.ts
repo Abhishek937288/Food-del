@@ -6,6 +6,7 @@ import { injectTokenFromAuthHeader } from "./lib/authMiddleware";
 import catalogRouter from "./routes/catalogRoute";
 import cartRouter from "./routes/cartRoute";
 import orderRouter from "./routes/orderRoute";
+import chatRouter from "./routes/chatRoute";
 import { stripeWebhook } from "./controllers/stripeWebhookController";
 
 const app = express();
@@ -74,6 +75,8 @@ app.use("/api/catalog", catalogRouter);
 app.use("/api/cart", cartRouter);
 
 app.use("/api/order", orderRouter);
+
+app.use("/api/chat", chatRouter);
 
 app.get("/api/me", async (req, res) => {
   injectTokenFromAuthHeader(req);

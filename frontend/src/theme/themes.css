@@ -1,0 +1,276 @@
+/*
+ * Every colour in the app comes from this file.
+ *
+ * Each theme sets the same tokens and nothing else: no sizes, fonts or spacing,
+ * so switching themes cannot move the layout. [data-theme] works on any element,
+ * which is how the theme picker shows real previews.
+ *
+ * To add a theme: copy a block, then add its id to themes.ts.
+ * Run `npm run check:contrast` after changing a colour.
+ */
+
+/* Shared by all themes unless a theme overrides them */
+:root,
+[data-theme] {
+  color-scheme: light;
+  --success: #166534;
+  --success-soft: #f0fdf4;
+  --success-line: #bbf7d0;
+  --warning: #854d0e;
+  --warning-soft: #fefce8;
+  --warning-line: #fde68a;
+  --warning-fill: #f5b70b;
+  --on-warning-fill: #3b2500;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-line: #fecaca;
+  --danger-fill: #c81e1e;
+  --on-danger-fill: #ffffff;
+  --info: #1d4ed8;
+  --info-soft: #eff6ff;
+  --info-line: #bfdbfe;
+  --star: #facc15;
+  --scrim: #0b0b0f;
+}
+
+/* Classic Tomato: tomato red, cream and green */
+:root,
+[data-theme="classic"] {
+  --page: #fffaf3;
+  --surface: #ffffff;
+  --surface-soft: #fdf3e7;
+  --surface-strong: #f8e6d6;
+  --ink: #2a1512;
+  --ink-soft: #5b403a;
+  --ink-muted: #775c55;
+  --line: #f1dfd2;
+  --line-strong: #dcc0b0;
+  --brand: #d2320e;
+  --brand-hover: #b0270a;
+  --on-brand: #ffffff;
+  --brand-text: #bd2c0b;
+  --price: #bd2c0b;
+  --tomato: #ff4c24;
+  --leaf: #2f9e44;
+  --tint: #ffe6dc;
+  --selected: #d2320e;
+  --on-selected: #ffffff;
+  --contrast: #2a1512;
+  --on-contrast: #fffaf3;
+  --panel: #2b100b;
+  --on-panel: #fff7f0;
+  --on-panel-muted: #d9bdb3;
+  --panel-accent: #ff7a59;
+  --shade: #7a2410;
+}
+
+/* Basil Garden: sage, forest green and tomato accents */
+[data-theme="basil"] {
+  --page: #f4f8f1;
+  --surface: #ffffff;
+  --surface-soft: #eaf1e5;
+  --surface-strong: #d9e6d2;
+  --ink: #16291d;
+  --ink-soft: #3c5444;
+  --ink-muted: #526959;
+  --line: #d8e4d2;
+  --line-strong: #b3c8ac;
+  --brand: #2c6a43;
+  --brand-hover: #20512f;
+  --on-brand: #ffffff;
+  --brand-text: #25603b;
+  --price: #b83216;
+  --tomato: #e2472b;
+  --leaf: #3f8f4f;
+  --tint: #dce9d5;
+  --selected: #2c6a43;
+  --on-selected: #ffffff;
+  --contrast: #16291d;
+  --on-contrast: #f4f8f1;
+  --panel: #16291d;
+  --on-panel: #f2f8ef;
+  --on-panel-muted: #b4c9b5;
+  --panel-accent: #ff8163;
+  --shade: #1f4a2c;
+}
+
+/* Sun-Dried Tomato: brick red, warm beige and gold */
+[data-theme="sun-dried"] {
+  --page: #faf3e6;
+  --surface: #fffcf5;
+  --surface-soft: #f5ead6;
+  --surface-strong: #ebdabd;
+  --ink: #321c12;
+  --ink-soft: #5f4434;
+  --ink-muted: #745845;
+  --line: #ead9bd;
+  --line-strong: #d0b68e;
+  --brand: #a63a1e;
+  --brand-hover: #872c14;
+  --on-brand: #ffffff;
+  --brand-text: #963117;
+  --price: #963117;
+  --tomato: #c04a26;
+  --leaf: #6f7d35;
+  --tint: #f6e2c0;
+  --selected: #e3ac3f;
+  --on-selected: #321c12;
+  --contrast: #321c12;
+  --on-contrast: #faf3e6;
+  --panel: #3a1a10;
+  --on-panel: #fdf3e1;
+  --on-panel-muted: #dcc1a4;
+  --panel-accent: #f0b94f;
+  --shade: #6b2f16;
+}
+
+/* Cherry Tomato: cherry red, blush pink and pastels */
+[data-theme="cherry"] {
+  --page: #fff5f8;
+  --surface: #ffffff;
+  --surface-soft: #ffeaf1;
+  --surface-strong: #ffd9e5;
+  --ink: #3a1024;
+  --ink-soft: #6b3b50;
+  --ink-muted: #804d61;
+  --line: #fbd7e3;
+  --line-strong: #eeb0c5;
+  --brand: #d11149;
+  --brand-hover: #ab0a39;
+  --on-brand: #ffffff;
+  --brand-text: #b80c3f;
+  --price: #b80c3f;
+  --tomato: #f0325f;
+  --leaf: #35a07c;
+  --tint: #ffdfe9;
+  --selected: #d11149;
+  --on-selected: #ffffff;
+  --contrast: #3a1024;
+  --on-contrast: #fff5f8;
+  --panel: #4a0f2c;
+  --on-panel: #fff2f6;
+  --on-panel-muted: #ecbccd;
+  --panel-accent: #ff8fb0;
+  --shade: #a01a4a;
+}
+
+/* Tomato Noir: charcoal and bright red, dark mode */
+[data-theme="noir"] {
+  color-scheme: dark;
+  --page: #121214;
+  --surface: #1c1c20;
+  --surface-soft: #25252a;
+  --surface-strong: #323238;
+  --ink: #f6f3f2;
+  --ink-soft: #cfc9c7;
+  --ink-muted: #aca5a3;
+  --line: #34343a;
+  --line-strong: #505058;
+  --brand: #dc2d1b;
+  --brand-hover: #bf2413;
+  --on-brand: #ffffff;
+  --brand-text: #ff8674;
+  --price: #ff8674;
+  --tomato: #ff3b26;
+  --leaf: #4caf61;
+  --tint: #3a1d1b;
+  --selected: #dc2d1b;
+  --on-selected: #ffffff;
+  --contrast: #f6f3f2;
+  --on-contrast: #121214;
+  --panel: #09090b;
+  --on-panel: #f6f3f2;
+  --on-panel-muted: #b3acaa;
+  --panel-accent: #ff6a55;
+  --shade: #000000;
+  --success: #86efac;
+  --success-soft: #12291a;
+  --success-line: #245c37;
+  --warning: #fcd34d;
+  --warning-soft: #2e240c;
+  --warning-line: #5f4a13;
+  --danger: #fca5a5;
+  --danger-soft: #341516;
+  --danger-line: #6b2526;
+  --info: #93c5fd;
+  --info-soft: #14233b;
+  --info-line: #27457a;
+}
+
+/* Italian Kitchen: Italian red, olive green and ivory */
+[data-theme="italian"] {
+  --page: #fffdf3;
+  --surface: #fffffb;
+  --surface-soft: #f6f3e1;
+  --surface-strong: #e9e5cb;
+  --ink: #232616;
+  --ink-soft: #4a4e35;
+  --ink-muted: #5f6248;
+  --line: #e5e1c8;
+  --line-strong: #c8c49f;
+  --brand: #c8202f;
+  --brand-hover: #a31522;
+  --on-brand: #ffffff;
+  --brand-text: #b01827;
+  --price: #b01827;
+  --tomato: #d92b36;
+  --leaf: #5f7a2b;
+  --tint: #edeed3;
+  --selected: #556b24;
+  --on-selected: #ffffff;
+  --contrast: #232616;
+  --on-contrast: #fffdf3;
+  --panel: #29331a;
+  --on-panel: #fffdf0;
+  --on-panel-muted: #c9cda8;
+  --panel-accent: #ff8f86;
+  --shade: #4b5224;
+}
+
+/* Tailwind colour names: bg-surface, text-ink, border-line, ... */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-strong: var(--surface-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --color-brand-text: var(--brand-text);
+  --color-price: var(--price);
+  --color-tomato: var(--tomato);
+  --color-leaf: var(--leaf);
+  --color-tint: var(--tint);
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
+  --color-contrast: var(--contrast);
+  --color-on-contrast: var(--on-contrast);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-on-panel-muted: var(--on-panel-muted);
+  --color-panel-accent: var(--panel-accent);
+  --color-shade: var(--shade);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-line: var(--success-line);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
+  --color-warning-fill: var(--warning-fill);
+  --color-on-warning-fill: var(--on-warning-fill);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-danger-fill: var(--danger-fill);
+  --color-on-danger-fill: var(--on-danger-fill);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-line: var(--info-line);
+  --color-star: var(--star);
+  --color-scrim: var(--scrim);
+}

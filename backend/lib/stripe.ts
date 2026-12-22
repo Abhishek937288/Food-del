@@ -19,3 +19,13 @@ export const stripe = new Stripe(stripeSecretKey, {
   // Keep the API version stable - use a specific stable version
   apiVersion: "2025-08-27.basil",
 });
+
+// "no_payment_required" is what Stripe reports when a promotion code covers the full total.
+export const isCheckoutPaid = (
+  session: Pick<Stripe.Checkout.Session, "status" | "payment_status" | "metadata">,
+  orderId: string,
+) =>
+  session.metadata?.orderId === orderId &&
+  session.status === "complete" &&
+  (session.payment_status === "paid" ||
+    session.payment_status === "no_payment_required");

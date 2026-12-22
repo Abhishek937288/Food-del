@@ -30,18 +30,18 @@ const Home = ({ searchQuery, setSearchQuery }: {
 
       {loading && (
         <div className="flex min-h-[360px] items-center justify-center">
-          <LoaderCircle className="h-10 w-10 animate-spin text-primary" />
+          <LoaderCircle className="h-10 w-10 animate-spin text-brand-text" />
         </div>
       )}
 
       {error && (
-        <div className="my-12 flex min-h-[260px] flex-col items-center justify-center gap-4 rounded-2xl border border-red-100 bg-red-50 px-6 text-center">
-          <h2 className="text-2xl font-semibold text-gray-900">Oops, something went wrong</h2>
-          <p className="max-w-md text-sm text-gray-600">{errorMessage}</p>
+        <div className="my-12 flex min-h-[260px] flex-col items-center justify-center gap-4 rounded-2xl border border-danger-line bg-danger-soft px-6 text-center">
+          <h2 className="text-2xl font-semibold text-ink">Oops, something went wrong</h2>
+          <p className="max-w-md text-sm text-ink-soft">{errorMessage}</p>
           <button
             type="button"
             onClick={() => refetch()}
-            className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark"
+            className="rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-on-brand transition hover:bg-brand-hover"
           >
             Try again
           </button>

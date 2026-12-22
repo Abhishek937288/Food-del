@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Merienda&family=Outfit:wght@100..900&display=swap');
 
 @import "tailwindcss";
+@import "./theme/themes.css";
 
 @layer base {
   * {
@@ -16,6 +17,8 @@
 
   body {
     min-height: 100vh;
+    background: var(--page);
+    color: var(--ink);
   }
 
   a {
@@ -34,15 +37,15 @@
     width: 6px;
   }
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: var(--surface-strong);
     border-radius: 10px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: var(--color-primary);
+    background: var(--tomato);
     border-radius: 10px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--color-primary-dark);
+    background: var(--brand-hover);
   }
 }
 
@@ -51,8 +54,22 @@
   100% { opacity: 1; }
 }
 
-@theme {
-  --color-primary: #ff6b6b;
-  --color-primary-dark: #ee5253;
-  --color-accent: #ff9f43;
+/* Loading spinners keep turning, because they show that something is happening. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *:not(.animate-spin),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  button:hover,
+  a:hover {
+    translate: none !important;
+  }
 }

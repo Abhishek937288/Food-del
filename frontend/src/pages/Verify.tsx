@@ -6,7 +6,6 @@ import { getAuthToken } from "../lib/authClient";
 
 const Verify = () => {
   const [searchParams] = useSearchParams();
-  const success = searchParams.get("success");
   const orderId = searchParams.get("orderId");
   const { url } = useContext(StoreContext);
   const navigate = useNavigate();
@@ -27,7 +26,7 @@ const Verify = () => {
       const token = getAuthToken();
       const response = await axios.post(
         url + "/api/order/verify",
-        { success, orderId },
+        { orderId },
         { headers: token ? { Authorization: `Bearer ${token}` } : {} },
       );
 
@@ -50,7 +49,7 @@ const Verify = () => {
           "An unexpected error occurred while verifying payment.",
       );
     }
-  }, [url, success, orderId]);
+  }, [url, orderId]);
 
   useEffect(() => {
     verifyPayment();
@@ -60,26 +59,26 @@ const Verify = () => {
     <div className="min-h-[60vh] grid place-items-center p-4">
       {status === "pending" ? (
         <div className="flex flex-col items-center gap-4">
-          <div className="spinner w-[80px] h-[80px] border-[5px] border-[#d1d5db] border-t-primary rounded-full animate-spin"></div>
-          <p className="text-center text-gray-700 text-lg">
+          <div className="spinner w-[80px] h-[80px] border-[5px] border-line-strong border-t-tomato rounded-full animate-spin"></div>
+          <p className="text-center text-ink-soft text-lg">
             Verifying payment...
           </p>
         </div>
       ) : (
-        <div className="w-full max-w-[520px] rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-lg">
+        <div className="w-full max-w-[520px] rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-lg">
           <h1
-            className={`text-2xl font-semibold mb-4 ${status === "success" ? "text-emerald-600" : "text-red-600"}`}
+            className={`text-2xl font-semibold mb-4 ${status === "success" ? "text-success" : "text-danger"}`}
           >
             {status === "success" ? "Payment Successful" : "Payment Failed"}
           </h1>
-          <p className="text-sm text-gray-600 mb-6">{message}</p>
+          <p className="text-sm text-ink-soft mb-6">{message}</p>
           <div className="flex flex-col sm:flex-row gap-3">
             <button
               type="button"
               onClick={() =>
                 navigate(status === "success" ? "/myorders" : "/cart")
               }
-              className="bg-primary text-white px-5 py-3 rounded-[8px] text-sm font-medium"
+              className="bg-brand text-on-brand px-5 py-3 rounded-[8px] text-sm font-medium"
             >
               {status === "success" ? "View My Orders" : "Return to Cart"}
             </button>
@@ -87,7 +86,7 @@ const Verify = () => {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="border border-gray-300 text-gray-700 px-5 py-3 rounded-[8px] text-sm font-medium"
+                className="border border-line-strong text-ink-soft px-5 py-3 rounded-[8px] text-sm font-medium"
               >
                 Retry Verification
               </button>

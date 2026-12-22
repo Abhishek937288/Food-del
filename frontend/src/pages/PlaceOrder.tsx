@@ -104,15 +104,15 @@ const PlaceOrder = () => {
   }, [session, sessionLoading, cartLoading, cartTotal, navigate, submitting]);
 
   const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400";
+    "w-full rounded-xl border border-line bg-surface-soft px-4 py-3 text-sm text-ink outline-none transition focus:border-tomato focus:bg-surface focus:ring-2 focus:ring-tomato/30 placeholder:text-ink-muted";
 
   return (
     <div className="my-8 animate-fadeIn">
       <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary mb-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-text mb-1">
           Checkout
         </p>
-        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold text-ink sm:text-3xl">
           Delivery Information
         </h1>
       </div>
@@ -125,14 +125,14 @@ const PlaceOrder = () => {
           id="place-order-form"
         >
           <div className="flex items-center gap-2 mb-2">
-            <MapPin className="h-4 w-4 text-primary shrink-0" />
-            <p className="text-sm font-semibold text-slate-700">Delivery address</p>
+            <MapPin className="h-4 w-4 text-brand-text shrink-0" />
+            <p className="text-sm font-semibold text-ink-soft">Delivery address</p>
           </div>
 
           {/* Name row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
                 First Name
               </label>
               <input
@@ -146,7 +146,7 @@ const PlaceOrder = () => {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
                 Last Name
               </label>
               <input
@@ -163,7 +163,7 @@ const PlaceOrder = () => {
 
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
               Email
             </label>
             <input
@@ -179,7 +179,7 @@ const PlaceOrder = () => {
 
           {/* Street */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
               Street
             </label>
             <input
@@ -196,7 +196,7 @@ const PlaceOrder = () => {
           {/* City + State */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
                 City
               </label>
               <input
@@ -210,7 +210,7 @@ const PlaceOrder = () => {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
                 State
               </label>
               <input
@@ -228,7 +228,7 @@ const PlaceOrder = () => {
           {/* Zip + Country */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
                 Zip Code
               </label>
               <input
@@ -242,7 +242,7 @@ const PlaceOrder = () => {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
                 Country
               </label>
               <input
@@ -259,7 +259,7 @@ const PlaceOrder = () => {
 
           {/* Phone */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
               Phone
             </label>
             <input
@@ -276,40 +276,40 @@ const PlaceOrder = () => {
 
         {/* ── Order summary ── */}
         <div className="w-full lg:w-[360px] shrink-0">
-          <div className="rounded-2xl border border-slate-100 bg-slate-50 p-6 space-y-5 sticky top-24">
-            <h2 className="text-base font-bold text-slate-900">Order Summary</h2>
+          <div className="rounded-2xl border border-line bg-surface-soft p-6 space-y-5 sticky top-24">
+            <h2 className="text-base font-bold text-ink">Order Summary</h2>
 
             {/* Items list */}
             <div className="space-y-2 max-h-48 overflow-y-auto custom-scrollbar">
               {cart.map((item: any) => (
                 <div key={item.id} className="flex items-center justify-between gap-3 text-sm">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[10px] font-bold text-slate-600">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-strong text-[10px] font-bold text-ink-soft">
                       {item.quantity}
                     </span>
-                    <span className="text-slate-700 truncate">{item.name}</span>
+                    <span className="text-ink-soft truncate">{item.name}</span>
                   </div>
-                  <span className="text-slate-600 font-medium shrink-0">₹{item.total}</span>
+                  <span className="text-ink-soft font-medium shrink-0">₹{item.total}</span>
                 </div>
               ))}
             </div>
 
-            <hr className="border-slate-200" />
+            <hr className="border-line" />
 
             {/* Totals */}
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-ink-muted">
                 <span>Subtotal</span>
-                <span className="font-medium text-slate-800">₹{cartTotal}</span>
+                <span className="font-medium text-ink">₹{cartTotal}</span>
               </div>
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-ink-muted">
                 <span>Delivery fee</span>
-                <span className="font-medium text-slate-800">
+                <span className="font-medium text-ink">
                   {deliveryFee === 0 ? "Free" : `₹${deliveryFee}`}
                 </span>
               </div>
-              <hr className="border-slate-200" />
-              <div className="flex justify-between text-base font-bold text-slate-900">
+              <hr className="border-line" />
+              <div className="flex justify-between text-base font-bold text-ink">
                 <span>Total</span>
                 <span>₹{total}</span>
               </div>
@@ -319,7 +319,7 @@ const PlaceOrder = () => {
               type="submit"
               form="place-order-form"
               disabled={submitting || sessionLoading || cartLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-bold text-white shadow-md shadow-primary/30 transition hover:bg-primary-dark hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-brand py-3.5 text-sm font-bold text-on-brand shadow-md shadow-shade/30 transition hover:bg-brand-hover hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
             >
               {submitting ? (
                 <>
@@ -336,7 +336,7 @@ const PlaceOrder = () => {
             <button
               type="button"
               onClick={() => navigate("/cart")}
-              className="flex w-full items-center justify-center text-sm text-slate-500 hover:text-slate-700 transition"
+              className="flex w-full items-center justify-center text-sm text-ink-muted hover:text-ink-soft transition"
             >
               ← Back to cart
             </button>

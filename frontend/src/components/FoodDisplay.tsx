@@ -46,10 +46,10 @@ const FoodDisplay = ({
     const timer = setTimeout(() => {
       const el = document.querySelector(`[data-food-id="${searchTargetId}"]`);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        el.classList.add("ring-2", "ring-primary", "ring-offset-2", "rounded-2xl");
+        el.scrollIntoView({ behavior: "auto", block: "center" });
+        el.classList.add("ring-2", "ring-tomato", "ring-offset-2", "rounded-2xl");
         setTimeout(() => {
-          el.classList.remove("ring-2", "ring-primary", "ring-offset-2", "rounded-2xl");
+          el.classList.remove("ring-2", "ring-tomato", "ring-offset-2", "rounded-2xl");
         }, 2000);
       }
       clearSearchTargetId?.();
@@ -133,10 +133,10 @@ const FoodDisplay = ({
       {/* Section header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-text">
             {searchQuery ? "Search results" : category !== "All" ? category : "Menu highlights"}
           </p>
-          <h2 className="text-3xl font-bold text-slate-950 sm:text-4xl">
+          <h2 className="text-3xl font-bold text-ink sm:text-4xl">
             {searchQuery
               ? `Results for "${searchQuery}"`
               : category !== "All"
@@ -144,16 +144,16 @@ const FoodDisplay = ({
               : "Top dishes near you"}
           </h2>
         </div>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-ink-muted">
           {filtered.length} {filtered.length === 1 ? "dish" : "dishes"} found
         </p>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-200 bg-slate-50 py-20 text-center">
-          <ChefHat className="h-10 w-10 text-slate-300" />
-          <p className="text-base font-semibold text-slate-600">No dishes found</p>
-          <p className="text-sm text-slate-400 max-w-sm">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line bg-surface-soft py-20 text-center">
+          <ChefHat className="h-10 w-10 text-line-strong" />
+          <p className="text-base font-semibold text-ink-soft">No dishes found</p>
+          <p className="text-sm text-ink-muted max-w-sm">
             {searchQuery
               ? `No results for "${searchQuery}". Try a different keyword or browse by category.`
               : "Try selecting a different category"}
@@ -161,7 +161,7 @@ const FoodDisplay = ({
         </div>
       ) : category !== "All" ? (
         // Single category — flat grid
-        <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
           {filtered.map((item) => (
             <Fooditem
               item={item}
@@ -183,12 +183,12 @@ const FoodDisplay = ({
               {/* Category heading */}
               <div className="mb-5 flex items-center gap-4">
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900">{cat}</h3>
-                  <p className="text-xs text-slate-400 mt-0.5">{items.length} items</p>
+                  <h3 className="text-xl font-bold text-ink">{cat}</h3>
+                  <p className="text-xs text-ink-muted mt-0.5">{items.length} items</p>
                 </div>
-                <div className="flex-1 h-px bg-slate-100" />
+                <div className="flex-1 h-px bg-line" />
               </div>
-              <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
                 {items.map((item) => (
                   <Fooditem
                     item={item}
@@ -216,16 +216,16 @@ const FoodDisplay = ({
               setShowForm(true);
             }}
             disabled={isAdminMutationLoading}
-            className="flex items-center gap-2 rounded-full bg-slate-950 px-8 py-4 text-sm font-bold text-white shadow-xl transition hover:bg-slate-800 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 rounded-full bg-contrast px-8 py-4 text-sm font-bold text-on-contrast shadow-xl transition hover:bg-contrast/90 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Plus size={18} />
             {isAdding ? "Adding..." : "Add new dish"}
           </button>
           {(isUpdatingMutation || isDeleting) && (
-            <p className="text-sm text-slate-500 animate-pulse">Updating catalog...</p>
+            <p className="text-sm text-ink-muted animate-pulse">Updating catalog...</p>
           )}
           {(addError || updateError || deleteError) && (
-            <p className="text-sm text-red-600">Failed to update catalog. Please try again.</p>
+            <p className="text-sm text-danger">Failed to update catalog. Please try again.</p>
           )}
         </div>
       )}

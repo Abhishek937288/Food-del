@@ -1,5 +1,5 @@
 import React, { ChangeEvent, FormEvent, useState } from "react";
-import { assets } from "../assets/assets";
+import { X } from "lucide-react";
 import useSignin from "../hooks/useSignin";
 import useSignup from "../hooks/useSignup";
 import { authClient } from "../lib/authClient";
@@ -65,39 +65,35 @@ const LoginPopup = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center animate-fadeIn">
+    <div className="fixed inset-0 z-[100] bg-scrim/60 backdrop-blur-sm flex items-center justify-center animate-fadeIn">
       <form
         onSubmit={onLogin}
-        className="bg-white w-[90%] max-w-[400px] flex flex-col gap-6 p-8 rounded-2xl shadow-2xl text-gray-600 text-sm animate-[fadeIn_0.3s_ease-out]"
+        className="bg-surface w-[90%] max-w-[400px] flex flex-col gap-6 p-8 rounded-2xl shadow-2xl text-ink-soft text-sm animate-[fadeIn_0.3s_ease-out]"
       >
-        <div className="flex justify-between items-center text-gray-900 border-b border-gray-100 pb-4">
+        <div className="flex justify-between items-center text-ink border-b border-line pb-4">
           <h2 className="text-2xl font-bold tracking-tight">
             {currentstate === "Signup" ? "Create Account" : "Welcome Back"}
           </h2>
           <button
             type="button"
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            className="p-2 hover:bg-surface-strong rounded-full transition-colors"
             onClick={() => (onClose ? onClose() : setShowlogin(false))}
           >
-            <img
-              className="w-3.5 opacity-60 hover:opacity-100"
-              src={assets.cross_icon}
-              alt="Close"
-            />
+            <X className="h-4 w-4" aria-label="Close" />
           </button>
         </div>
 
         <div className="flex flex-col gap-4 mt-2">
           {currentstate === "Signup" && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              <label className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
                 Full Name
               </label>
               <input
                 name="name"
                 onChange={onChangeHandler}
                 value={data.name}
-                className="outline-none border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 p-3 rounded-lg transition-all duration-200 w-full bg-gray-50/50"
+                className="outline-none border border-line focus:border-tomato focus:ring-2 focus:ring-tomato/30 p-3 rounded-lg transition-all duration-200 w-full bg-surface-soft"
                 type="text"
                 placeholder="John Doe"
                 required
@@ -105,28 +101,28 @@ const LoginPopup = ({
             </div>
           )}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <label className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
               Email Address
             </label>
             <input
               name="email"
               onChange={onChangeHandler}
               value={data.email}
-              className="outline-none border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 p-3 rounded-lg transition-all duration-200 w-full bg-gray-50/50"
+              className="outline-none border border-line focus:border-tomato focus:ring-2 focus:ring-tomato/30 p-3 rounded-lg transition-all duration-200 w-full bg-surface-soft"
               type="email"
               placeholder="you@example.com"
               required
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <label className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
               Password
             </label>
             <input
               name="password"
               onChange={onChangeHandler}
               value={data.password}
-              className="outline-none border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 p-3 rounded-lg transition-all duration-200 w-full bg-gray-50/50"
+              className="outline-none border border-line focus:border-tomato focus:ring-2 focus:ring-tomato/30 p-3 rounded-lg transition-all duration-200 w-full bg-surface-soft"
               type="password"
               placeholder="••••••••"
               required
@@ -137,7 +133,7 @@ const LoginPopup = ({
         <button
           type="submit"
           disabled={isPending}
-          className="border-none p-3.5 mt-2 rounded-lg text-white font-semibold tracking-wide bg-gradient-to-r from-primary to-primary-dark hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 w-full cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+          className="border-none p-3.5 mt-2 rounded-lg text-on-brand font-semibold tracking-wide bg-gradient-to-r from-brand to-brand-hover hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 w-full cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
         >
           {isPending
             ? "Please wait..."
@@ -146,17 +142,17 @@ const LoginPopup = ({
               : "Log In"}
         </button>
 
-        <div className="flex items-center gap-3 text-xs text-gray-400">
-          <div className="h-px flex-1 bg-gray-200" />
+        <div className="flex items-center gap-3 text-xs text-ink-muted">
+          <div className="h-px flex-1 bg-line" />
           OR
-          <div className="h-px flex-1 bg-gray-200" />
+          <div className="h-px flex-1 bg-line" />
         </div>
 
         <button
           type="button"
           onClick={onGoogleSignIn}
           disabled={isGooglePending}
-          className="flex items-center justify-center gap-3 border border-gray-200 p-3 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition-all duration-200 w-full disabled:opacity-70 disabled:cursor-not-allowed"
+          className="flex items-center justify-center gap-3 border border-line p-3 rounded-lg font-semibold text-ink-soft hover:bg-surface-soft transition-all duration-200 w-full disabled:opacity-70 disabled:cursor-not-allowed"
         >
           <svg className="w-4.5 h-4.5" viewBox="0 0 48 48" aria-hidden="true">
             <path
@@ -179,19 +175,19 @@ const LoginPopup = ({
           {isGooglePending ? "Redirecting..." : "Continue with Google"}
         </button>
 
-        <div className="flex items-start gap-3 mt-2 text-xs text-gray-500 leading-relaxed">
+        <div className="flex items-start gap-3 mt-2 text-xs text-ink-muted leading-relaxed">
           <input
-            className="mt-1 w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+            className="mt-1 w-4 h-4 text-brand-text rounded border-line-strong focus:ring-tomato"
             type="checkbox"
             required
           />
           <p>
             By continuing, you agree to our{" "}
-            <a href="#" className="text-primary hover:underline font-medium">
+            <a href="#" className="text-brand-text hover:underline font-medium">
               Terms of Service
             </a>{" "}
             and{" "}
-            <a href="#" className="text-primary hover:underline font-medium">
+            <a href="#" className="text-brand-text hover:underline font-medium">
               Privacy Policy
             </a>
             .
@@ -203,7 +199,7 @@ const LoginPopup = ({
             <p>
               Don't have an account?{" "}
               <span
-                className="text-primary font-semibold cursor-pointer hover:underline"
+                className="text-brand-text font-semibold cursor-pointer hover:underline"
                 onClick={() => setCurrentstate("Signup")}
               >
                 Sign up
@@ -213,7 +209,7 @@ const LoginPopup = ({
             <p>
               Already have an account?{" "}
               <span
-                className="text-primary font-semibold cursor-pointer hover:underline"
+                className="text-brand-text font-semibold cursor-pointer hover:underline"
                 onClick={() => setCurrentstate("Login")}
               >
                 Log in
