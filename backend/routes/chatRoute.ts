@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { requireAuth } from "../lib/authMiddleware";
-import { chat } from "../controllers/chatController";
+import { chat, chatUsage } from "../controllers/chatController";
 
 const chatRouter = Router();
 
@@ -13,6 +13,7 @@ const chatLimiter = rateLimit({
   message: { success: false, message: "Too many messages. Please try again later." },
 });
 
+chatRouter.get("/usage", requireAuth, chatUsage);
 chatRouter.post("/", requireAuth, chatLimiter, chat);
 
 export default chatRouter;

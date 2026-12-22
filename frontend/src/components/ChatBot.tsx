@@ -1,6 +1,6 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { DefaultChatTransport } from "ai/ui";
 import { ArrowUp, BotMessageSquare, Square, SquarePen, X } from "lucide-react";
 import { authFetch, useSession } from "../lib/authClient";
@@ -16,6 +16,24 @@ const transport = new DefaultChatTransport({
     body: { messages: messages.slice(-10) },
   }),
 });
+
+type ChatUsage = { used: number; limit: number; remaining: number };
+
+const getChatUsage = async (): Promise<ChatUsage> => {
+  const response = await authFetch(`${backendUrl}/api/chat/usage`, { credentials: "include" });
+  if (!response.ok) throw new Error("Unable to load chat usage");
+  return (await response.json()).data;
+};
+
+const getErrorText = (error: Error) => {
+  if (error.message.includes("DAILY_LIMIT")) {
+    return "You've used today's AI chat limit. It resets at midnight.";
+  }
+  if (error.message.includes("Too many messages")) {
+    return "You've sent a lot of messages. Please try again in a few minutes.";
+  }
+  return "Something went wrong. Please try again.";
+};
 
 const SUGGESTIONS = [
   "Show me dishes under ₹150",
@@ -55,8 +73,17 @@ const ChatWindow = ({ open, onClose }: { open: boolean; onClose: () => void }) =
   const { messages, setMessages, sendMessage, stop, status, error, clearError } = useChat({
     transport,
     // The assistant can change the cart, so refresh it everywhere on the page.
-    onFinish: () => queryClient.invalidateQueries({ queryKey: ["cart"] }),
+    onFinish: () => {
+      queryClient.invalidateQueries({ queryKey: ["cart"] });
+      queryClient.invalidateQueries({ queryKey: ["chat-usage"] });
+    },
   });
+  const { data: usage } = useQuery({
+    queryKey: ["chat-usage"],
+    queryFn: getChatUsage,
+    enabled: open,
+  });
+  const limitReached = usage?.remaining === 0;
 
   const busy = status === "submitted" || status === "streaming";
   const lastMessage = messages[messages.length - 1];
@@ -77,7 +104,7 @@ const ChatWindow = ({ open, onClose }: { open: boolean; onClose: () => void }) =
   }, [open]);
 
   const send = (text: string) => {
-    if (!text.trim() || busy) return;
+    if (!text.trim() || busy || limitReached) return;
     sendMessage({ text: text.trim() });
     setInput("");
   };
@@ -145,7 +172,8 @@ const ChatWindow = ({ open, onClose }: { open: boolean; onClose: () => void }) =
                   key={suggestion}
                   type="button"
                   onClick={() => send(suggestion)}
-                  className="rounded-2xl border border-line bg-tint px-3 py-3 text-left text-sm font-medium text-ink-soft transition hover:border-tomato hover:bg-tint"
+                  disabled={limitReached}
+                  className="disabled:cursor-not-allowed disabled:opacity-60 rounded-2xl border border-line bg-tint px-3 py-3 text-left text-sm font-medium text-ink-soft transition hover:border-tomato hover:bg-tint"
                 >
                   {suggestion}
                 </button>
@@ -181,9 +209,7 @@ const ChatWindow = ({ open, onClose }: { open: boolean; onClose: () => void }) =
         )}
         {error && (
           <p role="alert" className="mt-5 rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
-            {error.message.includes("Too many messages")
-              ? "You've sent a lot of messages. Please try again in a few minutes."
-              : "Something went wrong. Please try again."}
+            {getErrorText(error)}
           </p>
         )}
         <div ref={bottomRef} />
@@ -199,7 +225,8 @@ const ChatWindow = ({ open, onClose }: { open: boolean; onClose: () => void }) =
             maxLength={500}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask anything"
+            disabled={limitReached}
+            placeholder={limitReached ? "Daily limit reached" : "Ask anything"}
             aria-label="Message"
             className="field-sizing-content max-h-28 flex-1 resize-none self-center bg-transparent text-sm leading-6 text-ink outline-none placeholder:text-ink-muted"
           />
@@ -215,7 +242,7 @@ const ChatWindow = ({ open, onClose }: { open: boolean; onClose: () => void }) =
           ) : (
             <button
               type="submit"
-              disabled={!input.trim()}
+              disabled={!input.trim() || limitReached}
               aria-label="Send"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-on-brand transition-opacity hover:opacity-90 disabled:bg-surface-strong disabled:text-ink-muted"
             >
@@ -223,7 +250,13 @@ const ChatWindow = ({ open, onClose }: { open: boolean; onClose: () => void }) =
             </button>
           )}
         </div>
-        <p className="mt-2 text-center text-xs text-ink-muted">AI can make mistakes.</p>
+        <p className="mt-2 text-center text-xs text-ink-muted">
+          {limitReached
+            ? "You've used today's AI chat limit. It resets at midnight."
+            : usage
+              ? `AI can make mistakes. ${Math.ceil((usage.remaining / usage.limit) * 100)}% of today's limit left.`
+              : "AI can make mistakes."}
+        </p>
       </form>
     </section>
   );

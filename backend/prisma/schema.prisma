@@ -21,6 +21,17 @@ model User {
   accounts      Account[]
   cart          Cart?
   orders        Order[]
+  chatUsage     ChatUsage[]
+}
+
+// AI chat tokens used by each user per day
+model ChatUsage {
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day    String // YYYY-MM-DD in India time
+  tokens Int    @default(0)
+
+  @@id([userId, day])
 }
 
 model Post {
