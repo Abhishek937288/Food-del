@@ -14,7 +14,7 @@ A full-stack food delivery web app. Customers browse a menu, manage a cart, pay 
 - Server-side cart for signed-in users
 - Checkout with Stripe, with a ₹2 delivery fee and a ₹50 minimum order
 - My Orders page: retry payment or cancel a pending order
-- AI chat assistant that can:
+- AI chat assistant built with the Vercel AI SDK (`ai`, `@ai-sdk/openai`, `@ai-sdk/react`) and OpenAI tool calling. It can:
   - search dishes and show dish details
   - add to or remove from the cart
   - look up the user's orders and answer questions about the store
